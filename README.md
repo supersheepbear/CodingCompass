@@ -1,75 +1,81 @@
 # Coding Compass
 
-**Turn Claude Code into a tech lead that plans, delegates, reviews and ships — instead of a single agent that writes and merges its own code.**
+My Claude Code skill for running a small team of AI coding agents, with Claude as the tech lead.
 
-> One-time snapshot, shared as-is. Not maintained; issues and PRs won't be answered.
+Letting one agent plan, write, review and merge its own code is fast until it isn't. It skips tests, approves its own work, and patches the same bug five times. Coding Compass makes Claude act like a lead instead: it splits the work, hands it to cheaper agents running in the background, gets the code reviewed by someone else, and only merges when the tests pass.
 
-## How it works
+> [!NOTE]
+> This is a one-time snapshot, shared as-is. I keep developing it privately, so this repo won't be updated and issues or PRs won't be answered. Take what's useful and make it your own.
 
-```
-You: "add feature X"
-  │
-  ▼
-Lead (Claude Code)      splits the work into small tickets
-  │
-  ▼
-Workers (cheap models)  write the code in separate git worktrees
-  │
-  ▼
-Reviewers (other models) review independently — the writer never reviews itself
-  │
-  ▼
-Full test suite         must pass on the exact commit
-  │
-  ▼
-Merge
-```
+## Installation
 
-Cheap models do most of the writing and reviewing. The expensive model only plans, makes calls, and does a final review on risky changes.
-
-## Skills
-
-| Skill | What it does |
-|---|---|
-| `coding-compass` | The main workflow: tickets, dispatching background agents, review rules, test gates, shipping PRs |
-| `human-speak` | Writing style for anything a human reads: chat, tickets, PR descriptions |
-| `grilling` | Asks hard questions about a plan before any code is written |
-| `python-package-development` | Coding and testing conventions for Python code |
-
-## Install
-
-Requirements: Claude Code, Python 3, Git, GitHub CLI (`gh`), and at least one coding agent CLI (`opencode`, `codex`, …).
+### 1. Get the skills
 
 ```bash
 git clone https://github.com/supersheepbear/Coding-compass.git
 cp -R Coding-compass/skills/* ~/.claude/skills/
 ```
 
-Set your own models in `~/.config/compass/local.json` (the model names in this repo are examples), then check:
+You also need Python 3, Git, the GitHub CLI (`gh`), and at least one coding agent CLI for the workers, such as `opencode` or `codex`.
+
+### 2. Pick your models
+
+Put your own models and relays in `~/.config/compass/local.json`. The model names in this repo are just what I happened to use. Check what each role resolves to with:
 
 ```bash
 python3 ~/.claude/skills/coding-compass/scripts/agy-task.py roles
 ```
 
-Optional hooks that remind the lead of the rules (edits `~/.claude/settings.json`, read it first):
+### 3. (Optional) Install the hooks
 
 ```bash
 python3 ~/.claude/skills/coding-compass/user_hooks/install.py
 ```
 
-## Usage
+These remind the lead of the rules before it dispatches, reviews or merges. The script edits `~/.claude/settings.json`, so read it first.
 
-In Claude Code:
+### 4. Go
 
-```
-Use coding-compass to add <feature> to this repo.
-```
+In Claude Code: *"Use coding-compass to add &lt;feature&gt; to this repo."*
 
-## Notes
+## Why This Exists
 
-- Built for one person's setup; expect to tweak roles, models and rules.
-- Script output and code comments are still in Chinese.
-- Some tests were removed or fail in this snapshot because private files were stripped.
+### #1: The agent reviews its own work
+
+**The Problem**: An agent that wrote the code is the worst reviewer of it. It already believes the code is right.
+
+**The Fix**: The writer and the reviewers are always different sessions, and usually different models. Every change gets independent reviewers before it can merge, and the lead decides which findings actually matter.
+
+### #2: "Done" but the tests never ran
+
+**The Problem**: Agents happily report success after running two tests, or none.
+
+**The Fix**: The full test suite must pass on the exact commit being merged. The shipping script refuses to merge without that record.
+
+### #3: Fixing the same bug forever
+
+**The Problem**: An agent keeps patching symptoms, each round creating a new edge case.
+
+**The Fix**: Convergence rules. If the same spot fails review twice, stop patching and settle it with one conservative rule, or step back and redesign.
+
+### #4: Expensive models doing cheap work
+
+**The Problem**: Using the best model for everything burns through your quota fast.
+
+**The Fix**: Cheap models write the code and do most reviews. The expensive model only plans, makes judgment calls, and gives a final review on risky changes.
+
+## Reference
+
+- **[coding-compass](./skills/coding-compass/SKILL.md)**: The main workflow. Plan tickets, dispatch background agents in separate git worktrees, run formal reviews, gate on tests, and ship PRs.
+- **[human-speak](./skills/human-speak/SKILL.md)**: How to write anything a human reads (chat, tickets, PR descriptions) in plain language.
+- **[grilling](./skills/grilling/SKILL.md)**: Get interviewed hard about a plan before any code is written.
+- **[python-package-development](./skills/python-package-development/SKILL.md)**: Coding and testing conventions for Python code.
+
+## Good to Know
+
+- It was built around one person's setup, so expect to adjust roles, models and rules.
+- Messages printed by the scripts and the code comments are still in Chinese.
+- Some tests were removed or fail in this snapshot because private files were taken out.
 
 ## License
 
