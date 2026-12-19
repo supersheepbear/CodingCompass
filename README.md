@@ -1,81 +1,81 @@
 # Coding Compass
 
-My Claude Code skill for running a small team of AI coding agents, with Claude as the tech lead.
+A Claude Code skill for running a team of AI coding agents, with Claude acting as the technical lead.
 
-Letting one agent plan, write, review and merge its own code is fast until it isn't. It skips tests, approves its own work, and patches the same bug five times. Coding Compass makes Claude act like a lead instead: it splits the work, hands it to cheaper agents running in the background, gets the code reviewed by someone else, and only merges when the tests pass.
+When a single agent plans, writes, reviews and merges its own code, quality problems accumulate: tests are skipped, the agent approves its own work, and the same defect is patched repeatedly. Coding Compass assigns Claude the role of lead instead. Claude divides the work into tickets, delegates each ticket to lower-cost agents running in the background, has the result reviewed independently, and merges only after the full test suite passes.
 
 > [!NOTE]
-> This is a one-time snapshot, shared as-is. I keep developing it privately, so this repo won't be updated and issues or PRs won't be answered. Take what's useful and make it your own.
+> This repository is a one-time snapshot, provided as-is. Development continues privately, so this repository will not be updated, and issues and pull requests will not be answered.
 
 ## Installation
 
-### 1. Get the skills
+### 1. Install the skills
 
 ```bash
 git clone https://github.com/supersheepbear/Coding-compass.git
 cp -R Coding-compass/skills/* ~/.claude/skills/
 ```
 
-You also need Python 3, Git, the GitHub CLI (`gh`), and at least one coding agent CLI for the workers, such as `opencode` or `codex`.
+Requirements: Python 3, Git, the GitHub CLI (`gh`), and at least one coding agent CLI for the worker agents, such as `opencode` or `codex`.
 
-### 2. Pick your models
+### 2. Configure models
 
-Put your own models and relays in `~/.config/compass/local.json`. The model names in this repo are just what I happened to use. Check what each role resolves to with:
+Define your models and API endpoints in `~/.config/compass/local.json`. The model names in this repository are examples only. To verify which model each role resolves to:
 
 ```bash
 python3 ~/.claude/skills/coding-compass/scripts/agy-task.py roles
 ```
 
-### 3. (Optional) Install the hooks
+### 3. Install the hooks (optional)
 
 ```bash
 python3 ~/.claude/skills/coding-compass/user_hooks/install.py
 ```
 
-These remind the lead of the rules before it dispatches, reviews or merges. The script edits `~/.claude/settings.json`, so read it first.
+The hooks remind the lead of the relevant rules before it dispatches, reviews or merges. The installer modifies `~/.claude/settings.json`; review it before running.
 
-### 4. Go
+### 4. Start
 
-In Claude Code: *"Use coding-compass to add &lt;feature&gt; to this repo."*
+In Claude Code, request a task through the skill, for example: *"Use coding-compass to add &lt;feature&gt; to this repository."*
 
-## Why This Exists
+## Design Rationale
 
-### #1: The agent reviews its own work
+### 1. Independent review
 
-**The Problem**: An agent that wrote the code is the worst reviewer of it. It already believes the code is right.
+**Problem**: An agent reviewing its own code tends to confirm its own assumptions.
 
-**The Fix**: The writer and the reviewers are always different sessions, and usually different models. Every change gets independent reviewers before it can merge, and the lead decides which findings actually matter.
+**Approach**: The author and the reviewers always run in separate sessions, usually on different models. Every change requires independent review before merge, and the lead decides which findings must be addressed.
 
-### #2: "Done" but the tests never ran
+### 2. Verified test results
 
-**The Problem**: Agents happily report success after running two tests, or none.
+**Problem**: Agents often report success after running only a few tests, or none.
 
-**The Fix**: The full test suite must pass on the exact commit being merged. The shipping script refuses to merge without that record.
+**Approach**: The full test suite must pass on the exact commit being merged. The shipping script refuses to merge without that record.
 
-### #3: Fixing the same bug forever
+### 3. Bounded repair cycles
 
-**The Problem**: An agent keeps patching symptoms, each round creating a new edge case.
+**Problem**: Repeated patching of the same area tends to produce new edge cases rather than a stable fix.
 
-**The Fix**: Convergence rules. If the same spot fails review twice, stop patching and settle it with one conservative rule, or step back and redesign.
+**Approach**: Convergence rules. When the same area fails review a second time, patching stops and the issue is resolved with a single conservative rule or a redesign.
 
-### #4: Expensive models doing cheap work
+### 4. Cost-aware model allocation
 
-**The Problem**: Using the best model for everything burns through your quota fast.
+**Problem**: Using the most capable model for every step consumes quota quickly.
 
-**The Fix**: Cheap models write the code and do most reviews. The expensive model only plans, makes judgment calls, and gives a final review on risky changes.
+**Approach**: Lower-cost models write the code and perform most reviews. The most capable model is reserved for planning, decisions, and final review of higher-risk changes.
 
 ## Reference
 
-- **[coding-compass](./skills/coding-compass/SKILL.md)**: The main workflow. Plan tickets, dispatch background agents in separate git worktrees, run formal reviews, gate on tests, and ship PRs.
-- **[human-speak](./skills/human-speak/SKILL.md)**: How to write anything a human reads (chat, tickets, PR descriptions) in plain language.
-- **[grilling](./skills/grilling/SKILL.md)**: Get interviewed hard about a plan before any code is written.
+- **[coding-compass](./skills/coding-compass/SKILL.md)**: The main workflow: ticket planning, dispatching background agents in separate git worktrees, formal review, test gates, and pull request delivery.
+- **[human-speak](./skills/human-speak/SKILL.md)**: Writing guidelines for human-facing text such as chat replies, tickets and pull request descriptions.
+- **[grilling](./skills/grilling/SKILL.md)**: A structured interview that clarifies a plan before implementation begins.
 - **[python-package-development](./skills/python-package-development/SKILL.md)**: Coding and testing conventions for Python code.
 
-## Good to Know
+## Limitations
 
-- It was built around one person's setup, so expect to adjust roles, models and rules.
-- Messages printed by the scripts and the code comments are still in Chinese.
-- Some tests were removed or fail in this snapshot because private files were taken out.
+- The defaults reflect a single user's environment; roles, models and rules will likely need adjustment.
+- Script output messages and code comments are in Chinese.
+- Some tests were removed, and some fail, because private files were excluded from this snapshot.
 
 ## License
 
