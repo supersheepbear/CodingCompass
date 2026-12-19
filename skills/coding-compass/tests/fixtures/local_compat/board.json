@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "70f204af05fd1034d7817f7c3c92367c39560aa8",
+  "external_board": {
+    "source": "<SOURCE_BOARD>",
+    "board_py_sha256": "e1da02493d3f2251aab1c9d57f34b63465e01cfb4a9d0d84215c227caefd1c01",
+    "board_py_lines": 447,
+    "index_sha256": "b03487f4e152dc6c73a09881ce13ee7cf65ccd9e61d6f5960e7e607d0fdb867d",
+    "index_lines": 1033
+  },
+  "protocol": {
+    "aggregate_keys": [
+      "rows",
+      "note"
+    ],
+    "row_passthrough": "set merges patch into the existing row and preserves unrelated fields",
+    "statuses": [
+      "进行中",
+      "等你拍板",
+      "排队",
+      "待开单",
+      "做完了",
+      "放弃或已并入"
+    ],
+    "pending_ticket_rule": "待开单 may omit ticket; any other status requires a ticket",
+    "milestone_default": "未分",
+    "updated": "timezone-aware ISO 8601 in America/New_York",
+    "sync_targets": [
+      "进行中",
+      "排队",
+      "等你拍板"
+    ],
+    "closed_target": "做完了",
+    "page_link_priority": "explicit full URL first; SBS#N and #N fall back to hardcoded repositories",
+    "repository_redaction": {
+      "skuld": "fake-owner/fake-skuld",
+      "sbs": "fake-owner/fake-sbs"
+    }
+  },
+  "cases": [
+    {
+      "id": "set_pending_without_ticket",
+      "steps": [
+        {
+          "argv": [
+            "set",
+            "fake-pending",
+            "<JSON>"
+          ],
+          "exit_code": 0,
+          "stdout": "updated data/rows/fake-pending.json and rebuilt data/board.json (1 rows)\n",
+          "stderr": ""
+        }
+      ],
+      "row": {
+        "status": "待开单",
+        "title": "Synthetic pending",
+        "custom": "keep",
+        "ticket": "",
+        "milestone": "未分",
+        "updated": "<NOW_ET>"
+      },
+      "board": {
+        "rows": [
+          {
+            "status": "待开单",
+            "title": "Synthetic pending",
+            "custom": "keep",
+            "ticket": "",
+            "milestone": "未分",
+            "updated": "<NOW_ET>"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "id": "pending_to_active_without_ticket_rejected",
+      "steps": [
+        {
+          "argv": [
+            "set",
+            "fake-transition",
+            "<JSON>"
+          ],
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "Error: 从“待开单”改成别的状态时必须先开工单，并同时带上工单号（#N / SBS#N 或 url / issue 链接）。\n"
+        }
+      ],
+      "row": {
+        "status": "待开单",
+        "title": "Synthetic transition",
+        "ticket": "",
+        "milestone": "未分",
+        "updated": "<NOW_ET>"
+      }
+    },
+    {
+      "id": "set_merge_preserves_unknown_fields_and_ticket",
+      "steps": [
+        {
+          "argv": [
+            "set",
+            "fake-merge",
+            "<JSON>"
+          ],
+          "exit_code": 0,
+          "stdout": "updated data/rows/fake-merge.json and rebuilt data/board.json (1 rows)\n",
+          "stderr": ""
+        }
+      ],
+      "row": {
+        "status": "排队",
+        "ticket": "#1",
+        "title": "Synthetic merge",
+        "custom_field": {
+          "a": 1
+        },
+        "milestone": "未分",
+        "updated": "<NOW_ET>"
+      },
+      "board": {
+        "rows": [
+          {
+            "status": "排队",
+            "ticket": "#1",
+            "title": "Synthetic merge",
+            "custom_field": {
+              "a": 1
+            },
+            "milestone": "未分",
+            "updated": "<NOW_ET>"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "id": "note_and_build_aggregate",
+      "steps": [
+        {
+          "argv": [
+            "note",
+            "Synthetic note"
+          ],
+          "exit_code": 0,
+          "stdout": "updated data/meta/note.json and rebuilt data/board.json (0 rows)\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "build"
+          ],
+          "exit_code": 0,
+          "stdout": "built data/board.json (0 rows)\n",
+          "stderr": ""
+        }
+      ],
+      "board": {
+        "rows": [],
+        "note": "Synthetic note"
+      },
+      "note": {
+        "text": "Synthetic note"
+      }
+    },
+    {
+      "id": "sync_closed_open_failure_timeout_duplicate_lock_reread",
+      "steps": [
+        {
+          "argv": [
+            "sync"
+          ],
+          "exit_code": 0,
+          "stdout": "已同步关闭 2 行：\n  - fake-one-dup (#1): 排队 -> 做完了 (updated=2026-01-02T07:00:00-05:00)\n  - fake-one (#1): 进行中 -> 做完了 (updated=2026-01-02T07:00:00-05:00)\n跳过 2 行：\n  - fake-four (SBS#4): gh 调用失败：Command '['gh', 'issue', 'view', '4', '-R', 'fake-owner/fake-sbs', '--json', 'state,closedAt']' timed out after 15 seconds\n  - fake-three (#3): synthetic gh failure\n重复工单号清单（共 1 组）：\n  - #1: fake-one-dup[做完了]、fake-one[做完了]\n",
+          "stderr": ""
+        }
+      ],
+      "rows": {
+        "fake-one": {
+          "ticket": "#1",
+          "status": "做完了",
+          "title": "Synthetic one",
+          "updated": "2026-01-02T07:00:00-05:00"
+        },
+        "fake-two": {
+          "ticket": "SBS#2",
+          "status": "排队",
+          "title": "Synthetic two"
+        },
+        "fake-three": {
+          "ticket": "#3",
+          "status": "等你拍板",
+          "title": "Synthetic three"
+        },
+        "fake-four": {
+          "ticket": "SBS#4",
+          "status": "进行中",
+          "title": "Synthetic four"
+        },
+        "fake-one-dup": {
+          "ticket": "#1",
+          "status": "做完了",
+          "title": "Synthetic one duplicate",
+          "updated": "2026-01-02T07:00:00-05:00"
+        },
+        "fake-five": {
+          "ticket": "#5",
+          "status": "做完了",
+          "title": "Synthetic five",
+          "updated": "2026-01-03T01:00:00-05:00"
+        }
+      },
+      "board": {
+        "rows": [
+          {
+            "ticket": "#5",
+            "status": "做完了",
+            "title": "Synthetic five",
+            "updated": "2026-01-03T01:00:00-05:00"
+          },
+          {
+            "ticket": "SBS#4",
+            "status": "进行中",
+            "title": "Synthetic four"
+          },
+          {
+            "ticket": "#1",
+            "status": "做完了",
+            "title": "Synthetic one duplicate",
+            "updated": "2026-01-02T07:00:00-05:00"
+          },
+          {
+            "ticket": "#1",
+            "status": "做完了",
+            "title": "Synthetic one",
+            "updated": "2026-01-02T07:00:00-05:00"
+          },
+          {
+            "ticket": "#3",
+            "status": "等你拍板",
+            "title": "Synthetic three"
+          },
+          {
+            "ticket": "SBS#2",
+            "status": "排队",
+            "title": "Synthetic two"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "id": "page_full_url_priority_and_shorthand",
+      "exit_code": 0,
+      "stderr": "",
+      "ticket_info": [
+        {
+          "label": "https://example.test/full/42",
+          "href": "https://example.test/full/42"
+        },
+        {
+          "label": "#1",
+          "href": "https://github.com/fake-owner/fake-skuld/issues/1"
+        },
+        {
+          "label": "SBS#2",
+          "href": "https://github.com/fake-owner/fake-sbs/issues/2"
+        },
+        {
+          "label": "SBS#9",
+          "href": "https://github.com/fake-owner/fake-sbs/issues/9"
+        },
+        {
+          "label": "PR #7",
+          "href": "https://github.com/fake-owner/fake-skuld/pull/7"
+        }
+      ],
+      "source_sha256": "b03487f4e152dc6c73a09881ce13ee7cf65ccd9e61d6f5960e7e607d0fdb867d",
+      "source_lines": 1033
+    }
+  ]
+}

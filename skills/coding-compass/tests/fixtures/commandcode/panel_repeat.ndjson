@@ -1,0 +1,9 @@
+{"type": "event", "event": {"type": "tool_queued", "toolCallId": "c0", "toolName": "shell_command", "input": {"command": "git   status"}}}
+{"type": "event", "event": {"type": "tool_running", "toolCallId": "c0", "toolName": "shell_command"}}
+{"type": "event", "event": {"type": "tool_completed", "toolCallId": "c0", "toolName": "shell_command", "result": [{"type": "text", "text": "clean"}]}}
+{"type": "event", "event": {"type": "tool_queued", "toolCallId": "c1", "toolName": "shell_command", "input": {"command": "git   status"}}}
+{"type": "event", "event": {"type": "tool_running", "toolCallId": "c1", "toolName": "shell_command"}}
+{"type": "event", "event": {"type": "tool_completed", "toolCallId": "c1", "toolName": "shell_command", "result": [{"type": "text", "text": "clean"}]}}
+{"type": "event", "event": {"type": "tool_queued", "toolCallId": "c2", "toolName": "shell_command", "input": {"command": "git   status"}}}
+{"type": "event", "event": {"type": "tool_running", "toolCallId": "c2", "toolName": "shell_command"}}
+{"type": "event", "event": {"type": "tool_completed", "toolCallId": "c2", "toolName": "shell_command", "result": [{"type": "text", "text": "clean"}]}}

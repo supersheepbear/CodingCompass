@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "bff21bc22fa169b5616302b2aaaba6435dc066b8",
+  "behavior_baseline_sha": "d1ef23986919941f8db27dcce9aac097a41cd4c0",
+  "config_file": "agents/agents.json",
+  "config_sha256": "2dd8aa141abd3f6434f6bfe3a7d2625f17fe867f384140c9df60c8639ec0f548",
+  "capture_command": "python3 skills/coding-compass/tests/capture_model_baseline.py --mode capture --output skills/coding-compass/tests/fixtures/model_baseline",
+  "files": {
+    "roles.stdout.json": {
+      "sha256": "2c83baed66010ae9e6ababb7cb006d44307a3b5d0af1cbd7fe70a50af12af702",
+      "bytes": 2209
+    },
+    "lineups.json": {
+      "sha256": "0ef49d500beaff34c4be85109ec35b2e761e065510fb7b227903d51e8b5fc3c0",
+      "bytes": 618
+    },
+    "defaults.json": {
+      "sha256": "10b9a250e71e51d21ce13906f7cd49a1cbb7c63fe5fb7a5a323d1fcdb20d6d75",
+      "bytes": 585
+    },
+    "seat_cases.json": {
+      "sha256": "8c37a17a9a390d967917fea2ca76435e67f46309281fd6dad53080f9e45a6ad4",
+      "bytes": 38528
+    },
+    "review_policy.json": {
+      "sha256": "e8f8532f6d40b903325c677e00bcaf8d08194e448d0dc36d465e8e38452e810b",
+      "bytes": 2484
+    }
+  },
+  "risk_tier_cases": {
+    "high": 9,
+    "medium": 1,
+    "low": 4,
+    "structural": 2
+  },
+  "seat_case_counts": {
+    "normal": 13,
+    "known_defect": 3
+  }
+}

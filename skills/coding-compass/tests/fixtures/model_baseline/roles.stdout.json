@@ -1,0 +1,71 @@
+{
+  "worker": "opencode/relay/deepseek-v4.1-flash-1214",
+  "worker_hard": "opencode/relay/deepseek-v4.1-flash-1214",
+  "worker_high_risk": "opencode/relay/deepseek-v4.1-flash-1214",
+  "card_writer": "opencode/relay/deepseek-v4.1-flash-1214",
+  "card_writer_fallbacks": [
+    "commandcode/deepseek/deepseek-v4.1-flash",
+    "commandcode/deepseek/deepseek-v4-flash-fast"
+  ],
+  "pre_reviewers": [
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214"
+  ],
+  "reviewer": "codex/gpt-6.2-sol",
+  "round1_reviewers": [
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "codex/gpt-6.2-sol"
+  ],
+  "round1_reviewers_medium": [
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "codex/gpt-6.2-sol"
+  ],
+  "round1_reviewers_low": [
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214"
+  ],
+  "round1_reviewers_structural": [
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "codex/gpt-6.2-sol"
+  ],
+  "architecture_reviewer": "codex/gpt-6.2-sol",
+  "fallback_architecture_reviewers": [
+    "codex/gpt-6.1-sol"
+  ],
+  "pr_writer": "opencode/relay/deepseek-v4.1-flash-1214",
+  "roundtable": [
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214",
+    "opencode/relay/deepseek-v4.1-flash-1214"
+  ],
+  "roundtable_optional": [],
+  "fallback_workers": [
+    "commandcode/deepseek/deepseek-v4.1-flash",
+    "commandcode/deepseek/deepseek-v4-flash-fast"
+  ],
+  "fallback_reviewers": [
+    "codex/gpt-6.2-sol",
+    "codex/gpt-6.1-sol"
+  ],
+  "seat_fallbacks": {
+    "codex/gpt-6.2-sol": [
+      "codex/gpt-6.1-sol"
+    ],
+    "agy/gemini-4-neon-high": []
+  },
+  "strong_models": [
+    "codex/gpt-6.2-sol",
+    "codex/gpt-6.1-sol",
+    "agy/gemini-4-neon-high",
+    "claude/claude-opus-5-5",
+    "claude/claude-sonnet-5-5"
+  ]
+}

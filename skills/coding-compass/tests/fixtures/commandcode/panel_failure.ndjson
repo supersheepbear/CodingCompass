@@ -1,0 +1,2 @@
+{"type": "event", "event": {"type": "tool_running", "toolCallId": "bad", "toolName": "shell_command", "input": {"command": "missing"}}}
+{"type": "event", "event": {"type": "tool_completed", "toolCallId": "bad", "toolName": "shell_command", "error": "command not found", "durationMs": 250}}

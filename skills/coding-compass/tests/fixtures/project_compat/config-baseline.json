@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "card": "01-baseline",
+    "baseline_sha": "d1ef23986919941f8db27dcce9aac097a41cd4c0",
+    "captured_at": "2026-12-05T11:13:26.739575+00:00",
+    "capture_script": "baseline_capture.py (Temp dir, deleted after the run)",
+    "capture_env": {
+      "python": "3.13.18",
+      "home_isolation": "HOME/CODEX_HOME/XDG_CONFIG_HOME/TMPDIR point into the assigned Temp dir"
+    },
+    "call_fields": [
+      "entry",
+      "arguments",
+      "output",
+      "preserve",
+      "note (optional)"
+    ],
+    "entry_points": [
+      "agy_task.compass_config.load_compass_config_value",
+      "agy_task.compass_config.load_verify_dir",
+      "agy_task.repair_guard.load_repair_enforcement_config",
+      "agy_task.self_check.load_self_check_rules"
+    ],
+    "normalization": {
+      "temp_root": "All paths under the capture workspace become <TEMP_ROOT>; cwd is shown relative to <TEMP_ROOT>.",
+      "toml_decode_detail": "The parser's detail text after 'Refusal: Invalid <file> when loading <key>:' becomes <TOML_DECODE_ERROR>; the Refusal prefix and file/key stay exact.",
+      "commit_sha": "Real target SHAs become <TARGET_COMMIT>; raw SHAs stay in the scenario note.",
+      "not_normalized": "Returned values, sources, empty-vs-missing distinctions, repair defaults (captured through the public entry), and Refusal semantics are not normalized."
+    },
+    "preserve_rule": "preserve=true means every call in the scenario must keep the observed old output. preserve=false means at least one call is a known deviation that card 02 must change; call-level preserve flags say exactly which.",
+    "repair_defaults_source": "The five repair defaults in missing_keys are captured by calling load_repair_enforcement_config, which reads the public agent-config defaults; they are not hand-filled.",
+    "known_deviations": [
+      "D12: .coding-compass.toml long_test_seconds reads 17 through the generic reader but 120 through repair_guard.",
+      "Generic config reads do not resolve the Git worktree root from a subdirectory; repair_guard does walk ancestors.",
+      "Repair merge ignores an explicitly empty test_command_patterns list.",
+      "A wrong [tool.coding-compass] shape is silently treated as a missing key."
+    ],
+    "synthetic_sample": "sample_shape is a synthetic sample built from minimal test values, not a real sample config export."
+  },
+  "entries": [
+    {
+      "id": "pyproject_primary",
+      "description": "All five repair keys, verify_dir and self_checks live in [tool.coding-compass].",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/pyproject_primary",
+      "files": {"pyproject.toml": "[tool.coding-compass]\nlong_test_seconds = 17\nsrc_net_warn_lines = 80\ntest_time_warn_ratio = 0.75\npath_prefixes = { src = [\"src/\"], tests = [\"tests/\"], tools = [\"benchmarks/\"] }\ntest_command_patterns = [\"pytest\", \"-q\"]\nverify_dir = \"benchmarks\"\n\n[[tool.coding-compass.self_checks]]\nname = \"compile-tools\"\npaths = [\"tools/*.py\"]\ncommand = \"python -m compileall tools\"\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": 17, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "src_net_warn_lines"}, {"value": 80, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "test_time_warn_ratio"}, {"value": 0.75, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "path_prefixes"}, {"value": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "test_command_patterns"}, {"value": ["pytest", "-q"], "source": "pyproject.toml", "error": null}, true],
+        ["load_verify_dir", {}, {"value": "benchmarks", "error": null}, true],
+        ["load_self_check_rules", {}, {"rules": [{"name": "compile-tools", "paths": ["tools/*.py"], "command": "python -m compileall tools"}], "error": null}, true],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 17, "src_net_warn_lines": 80, "test_time_warn_ratio": 0.75, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "-q"]}, true]
+      ],
+      "preserve": true,
+      "known_deviation": null
+    },
+    {
+      "id": "standalone_file",
+      "description": "All keys live at the top level of .coding-compass.toml; no pyproject.toml exists.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/standalone_file",
+      "files": {"pyproject.toml": null, ".coding-compass.toml": "long_test_seconds = 17\nsrc_net_warn_lines = 80\ntest_time_warn_ratio = 0.75\npath_prefixes = { src = [\"src/\"], tests = [\"tests/\"], tools = [\"benchmarks/\"] }\ntest_command_patterns = [\"pytest\", \"-q\"]\nverify_dir = \"benchmarks\"\n\n[[self_checks]]\nname = \"compile-tools\"\npaths = [\"tools/*.py\"]\ncommand = \"python -m compileall tools\"\n"},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": 17, "source": ".coding-compass.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "src_net_warn_lines"}, {"value": 80, "source": ".coding-compass.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "test_time_warn_ratio"}, {"value": 0.75, "source": ".coding-compass.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "path_prefixes"}, {"value": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "source": ".coding-compass.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "test_command_patterns"}, {"value": ["pytest", "-q"], "source": ".coding-compass.toml", "error": null}, true],
+        ["load_verify_dir", {}, {"value": "benchmarks", "error": null}, true],
+        ["load_self_check_rules", {}, {"rules": [{"name": "compile-tools", "paths": ["tools/*.py"], "command": "python -m compileall tools"}], "error": null}, true],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 120, "src_net_warn_lines": 150, "test_time_warn_ratio": 0.5, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "unittest", "rehearsal"]}, false, "D12: standalone repair threshold must become 17 in card 02."]
+      ],
+      "preserve": false,
+      "known_deviation": "D12: generic and verify/self-check readers return long_test_seconds=17, repair_guard returns 120 because it only reads pyproject.toml. Card 02 must make both returns 17; do not freeze 120."
+    },
+    {
+      "id": "both_same_key",
+      "description": "The same key is present in both files; pyproject.toml wins key by key.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/both_same_key",
+      "files": {"pyproject.toml": "[tool.coding-compass]\nlong_test_seconds = 42\n", ".coding-compass.toml": "long_test_seconds = 17\n"},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": 42, "source": "pyproject.toml", "error": null}, true],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 42, "src_net_warn_lines": 150, "test_time_warn_ratio": 0.5, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "unittest", "rehearsal"]}, true]
+      ],
+      "preserve": true,
+      "known_deviation": null
+    },
+    {
+      "id": "missing_keys",
+      "description": "No project config files exist; optional features stay disabled and repair uses public defaults.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/missing_keys",
+      "files": {"pyproject.toml": null, ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": null, "source": "", "error": null}, true],
+        ["load_verify_dir", {}, {"value": null, "error": null}, true],
+        ["load_self_check_rules", {}, {"rules": [], "error": null}, true],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 120, "src_net_warn_lines": 150, "test_time_warn_ratio": 0.5, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "unittest", "rehearsal"]}, true, "Defaults are captured through the public load_repair_enforcement_config entry, not hand-filled."]
+      ],
+      "preserve": true,
+      "known_deviation": null
+    },
+    {
+      "id": "empty_list",
+      "description": "Empty lists are explicit declarations, not missing keys.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/empty_list",
+      "files": {"pyproject.toml": "[tool.coding-compass]\ntest_command_patterns = []\nself_checks = []\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "test_command_patterns"}, {"value": [], "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "self_checks"}, {"value": [], "source": "pyproject.toml", "error": null}, true],
+        ["load_self_check_rules", {}, {"rules": [], "error": null}, true],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 120, "src_net_warn_lines": 150, "test_time_warn_ratio": 0.5, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "unittest", "rehearsal"]}, false, "Current merge ignores an empty test_command_patterns list and falls back to agent defaults; card 02 must distinguish missing from an explicit empty list."]
+      ],
+      "preserve": false,
+      "known_deviation": "Current repair merge treats test_command_patterns=[] like missing and keeps defaults; the generic reader already returns []."
+    },
+    {
+      "id": "subdir_git_root",
+      "description": "Call from a subdirectory of a Git worktree whose pyproject.toml sits at the worktree root.",
+      "git": true,
+      "cwd": "<TEMP_ROOT>/subdir_git_root/pkg/sub",
+      "files": {"pyproject.toml": "[tool.coding-compass]\nlong_test_seconds = 17\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": null, "source": "", "error": null}, false, "Generic reader currently reads only the given directory; card 02 must resolve the Git worktree root."],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 17, "src_net_warn_lines": 150, "test_time_warn_ratio": 0.5, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "unittest", "rehearsal"]}, true, "Existing repair reader walks ancestors and already finds the worktree root config."]
+      ],
+      "preserve": false,
+      "known_deviation": "Generic reader returns None from a Git subdirectory while repair walks to an ancestor. Card 02 target is the Git worktree root for both readers."
+    },
+    {
+      "id": "subdir_non_git_ancestor",
+      "description": "Call from a subdirectory of a non-Git temp tree; existing repair reader walks to the nearest ancestor pyproject.toml.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/subdir_non_git_ancestor/inner/deep",
+      "files": {"pyproject.toml": "[tool.coding-compass]\nlong_test_seconds = 17\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": null, "source": "", "error": null}, false, "Generic reader does not walk ancestors; this legacy ancestor walk is repair-only."],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 17, "src_net_warn_lines": 150, "test_time_warn_ratio": 0.5, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "unittest", "rehearsal"]}, true, "Keep this legacy ancestor lookup for non-Git temp trees."]
+      ],
+      "preserve": false,
+      "known_deviation": "Generic reader differs from repair's legacy ancestor lookup; card 02 keeps the non-Git ancestor behaviour only for repair."
+    },
+    {
+      "id": "sample_shape",
+      "description": "Synthetic sample-shaped sample: existing compass keys plus a separate [tool.python-package-development] opt-in table. It is not a real sample config export.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/sample_shape",
+      "files": {"pyproject.toml": "[tool.coding-compass]\nlong_test_seconds = 120\nsrc_net_warn_lines = 150\ntest_time_warn_ratio = 0.5\npath_prefixes = { src = [\"src/\"], tests = [\"tests/\"], tools = [\"benchmarks/\"] }\ntest_command_patterns = [\"pytest\", \"unittest\", \"rehearsal\"]\nverify_dir = \"verify_tools\"\n\n[[tool.coding-compass.self_checks]]\nname = \"checker-self-check\"\npaths = [\"tools/*checker*.py\", \"tools/_*checker*/\"]\n\n[tool.python-package-development]\npackage = \"pkg\"\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": 120, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "src_net_warn_lines"}, {"value": 150, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "test_time_warn_ratio"}, {"value": 0.5, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "path_prefixes"}, {"value": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "source": "pyproject.toml", "error": null}, true],
+        ["load_compass_config_value", {"key": "test_command_patterns"}, {"value": ["pytest", "unittest", "rehearsal"], "source": "pyproject.toml", "error": null}, true],
+        ["load_verify_dir", {}, {"value": "verify_tools", "error": null}, true],
+        ["load_self_check_rules", {}, {"rules": [{"name": "checker-self-check", "paths": ["tools/*checker*.py", "tools/_*checker*/"], "command": null}], "error": null}, true],
+        ["load_repair_enforcement_config", {}, {"long_test_seconds": 120, "src_net_warn_lines": 150, "test_time_warn_ratio": 0.5, "path_prefixes": {"src": ["src/"], "tests": ["tests/"], "tools": ["benchmarks/"]}, "test_command_patterns": ["pytest", "unittest", "rehearsal"]}, true]
+      ],
+      "preserve": true,
+      "known_deviation": null,
+      "notes": "Synthetic shape sample; real sample values were not read. The python-package-development table remains a separate protocol and is not read by compass_config."
+    },
+    {
+      "id": "invalid_toml",
+      "description": "A TOML decode error must return a Refusal naming the file and key.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/invalid_toml",
+      "files": {"pyproject.toml": "[tool.coding-compass\nlong_test_seconds = 17\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": null, "source": "pyproject.toml", "error": "Refusal: Invalid pyproject.toml when loading long_test_seconds: <TOML_DECODE_ERROR>"}, true]
+      ],
+      "preserve": true,
+      "known_deviation": null,
+      "notes": "Parser detail text is normalized because it varies by Python version; the Refusal prefix and file/key remain exact."
+    },
+    {
+      "id": "malformed_section_shape",
+      "description": "A non-table [tool.coding-compass] value is currently treated as a missing option.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/malformed_section_shape",
+      "files": {"pyproject.toml": "[tool]\ncoding-compass = \"not-a-table\"\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_compass_config_value", {"key": "long_test_seconds"}, {"value": null, "source": "", "error": null}, false, "Architecture table requires an explicit Refusal for a wrong project-table shape; card 02 must change this silent miss."]
+      ],
+      "preserve": false,
+      "known_deviation": "Wrong section shape currently looks like a missing key instead of a Refusal; card 02 must refuse."
+    },
+    {
+      "id": "invalid_verify_dir",
+      "description": "verify_dir must remain a relative subdirectory inside the repository.",
+      "git": false,
+      "cwd": "<TEMP_ROOT>/invalid_verify_dir",
+      "files": {"pyproject.toml": "[tool.coding-compass]\nverify_dir = \"../outside\"\n", ".coding-compass.toml": null},
+      "calls": [
+        ["load_verify_dir", {}, {"value": null, "error": "Refusal: Invalid verify_dir '../outside' in pyproject.toml: must be a relative subdirectory inside the repository"}, true]
+      ],
+      "preserve": true,
+      "known_deviation": null
+    },
+    {
+      "id": "commit_sha_target_and_fallback",
+      "description": "Read config from a target commit; when that commit has no config file, fall back to the working-tree .coding-compass.toml.",
+      "git": true,
+      "cwd": "<TEMP_ROOT>/commit_sha_target_and_fallback",
+      "files": {"pyproject.toml": null, ".coding-compass.toml": "verify_dir = \"verify_tools\"\n"},
+      "calls": [
+        ["load_verify_dir", {"commit_sha": "<TARGET_COMMIT>"}, {"value": "benchmarks", "error": null}, true, "Target commit has pyproject verify_dir=benchmarks; the working tree only has .coding-compass.toml."],
+        ["load_verify_dir", {"commit_sha": "<TARGET_COMMIT>"}, {"value": "verify_tools", "error": null}, true, "Target commit has no config file; existing reader falls back to the working-tree .coding-compass.toml."]
+      ],
+      "preserve": true,
+      "known_deviation": null,
+      "notes": "commit_sha values are normalized to <TARGET_COMMIT>; raw SHAs: with-config=d100b228e74ac3580c1c1ff272b7386ec74d284d, without-config=0194e20f4419e33df17141b4080c4e8bc91d5d20."
+    }
+  ]
+}

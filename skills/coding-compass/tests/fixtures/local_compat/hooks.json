@@ -1,0 +1,928 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "70f204af05fd1034d7817f7c3c92367c39560aa8",
+  "local_json_present": false,
+  "cases": [
+    {
+      "id": "guard_read_frozen_data_allowed",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/data/dataset/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_write_frozen_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "/data/dataset/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): frozen data is read-only: /data/dataset/synthetic.parquet. Write to a new folder outside it.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): frozen data is read-only: /data/dataset/synthetic.parquet. Write to a new folder outside it."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_edit_frozen_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "/data/sample/v6/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): frozen data is read-only: /data/sample/v6/synthetic.parquet. Write to a new folder outside it.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): frozen data is read-only: /data/sample/v6/synthetic.parquet. Write to a new folder outside it."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_multiedit_frozen_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "MultiEdit",
+        "tool_input": {
+          "file_path": "/data/sample/v8/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): frozen data is read-only: /data/sample/v8/synthetic.parquet. Write to a new folder outside it.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): frozen data is read-only: /data/sample/v8/synthetic.parquet. Write to a new folder outside it."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_notebookedit_frozen_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "NotebookEdit",
+        "tool_input": {
+          "notebook_path": "/data/dataset/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): frozen data is read-only: /data/dataset/synthetic.parquet. Write to a new folder outside it.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): frozen data is read-only: /data/dataset/synthetic.parquet. Write to a new folder outside it."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_write_adjacent_nonfrozen_allowed",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "/data/sample/v7/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_bash_read_frozen_allowed",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cat /data/dataset/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_bash_write_frozen_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "cp out.txt /data/sample/v6/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): this command may write into frozen data (/data/dataset, /data/sample/v6, or /data/sample/v8), which is read-only. Write outputs to a new folder outside those paths. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): this command may write into frozen data (/data/dataset, /data/sample/v6, or /data/sample/v8), which is read-only. Write outputs to a new folder outside those paths. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_bash_delete_frozen_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rm -rf /data/dataset/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): frozen data (/data/dataset, /data/sample/v6, /data/sample/v8) must not be deleted or moved. Leave it in place. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): frozen data (/data/dataset, /data/sample/v6, /data/sample/v8) must not be deleted or moved. Leave it in place. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_powershell_write_frozen_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "PowerShell",
+        "tool_input": {
+          "command": "Copy-Item out.txt /data/sample/v8/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): this command may write into frozen data (/data/dataset, /data/sample/v6, or /data/sample/v8), which is read-only. Write outputs to a new folder outside those paths. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): this command may write into frozen data (/data/dataset, /data/sample/v6, or /data/sample/v8), which is read-only. Write outputs to a new folder outside those paths. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_g7_source_reminder",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "D:/repos/example-wt/fake/src/synthetic.py"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"additionalContext\": \"Reminder (G7): under compass the supervisor dispatches src/ and tests/ changes to workers instead of editing them itself.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "additionalContext": "Reminder (G7): under compass the supervisor dispatches src/ and tests/ changes to workers instead of editing them itself."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_no_config_frozen_write_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "/data/sample/v6/synthetic.parquet"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): frozen data is read-only: /data/sample/v6/synthetic.parquet. Write to a new folder outside it.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): frozen data is read-only: /data/sample/v6/synthetic.parquet. Write to a new folder outside it."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_frozen_write_from_other_repo_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "/data/dataset/synthetic.parquet"
+        },
+        "cwd": "<WORK>/other-repo"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G3): frozen data is read-only: /data/dataset/synthetic.parquet. Write to a new folder outside it.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G3): frozen data is read-only: /data/dataset/synthetic.parquet. Write to a new folder outside it."
+            }
+          }
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_bad_event_json",
+      "hook": "guard.py",
+      "event": null,
+      "input_kind": "raw",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {},
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_publish_reminder_once",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "gh pr create --title t --body b"
+        },
+        "session_id": "fake-session"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"additionalContext\": \"Reminder (G5): the entire title and body you are about to publish are human-facing (follow ~/.claude/skills/pr/SKILL.md for PRs, and ~/.agents/skills/human-speak/SKILL.md). \\u7167 human-speak/SKILL.md \\u91cc\\u7684\\u5199\\u4f5c\\u63d0\\u793a\\u8bcd\\u5199\\uff0c\\u53d1\\u51fa\\u524d\\u6309\\u5176\\u4e2d\\u7684\\u81ea\\u67e5\\u6e05\\u5355\\u901a\\u8bfb\\u4e00\\u904d\\u3002\\u540c\\u65f6\\u4fdd\\u7559\\u5168\\u90e8\\u6280\\u672f\\u7ec6\\u8282\\uff08\\u672f\\u8bed\\u9996\\u6b21\\u51fa\\u73b0\\u7ed9\\u4e00\\u53e5\\u767d\\u8bdd\\u89e3\\u91ca\\uff0c\\u4ee3\\u7801\\u540d\\u3001\\u6587\\u4ef6\\u540d\\u3001\\u6570\\u5b57\\u7167\\u5199\\uff09\\uff0c\\u8ba9 AI \\u8bfb\\u8005\\u7167\\u6837\\u80fd\\u636e\\u6b64\\u5b9e\\u73b0\\u548c\\u9a8c\\u6536\\u3002\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "additionalContext": "Reminder (G5): the entire title and body you are about to publish are human-facing (follow ~/.claude/skills/pr/SKILL.md for PRs, and ~/.agents/skills/human-speak/SKILL.md). 照 human-speak/SKILL.md 里的写作提示词写，发出前按其中的自查清单通读一遍。同时保留全部技术细节（术语首次出现给一句白话解释，代码名、文件名、数字照写），让 AI 读者照样能据此实现和验收。"
+            }
+          }
+        },
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {
+        "fake-session.publish": "warned"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "guard_dangerous_git_denied",
+      "hook": "guard.py",
+      "event": {
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "git reset --hard HEAD"
+        }
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Denied (G4): force push / reset --hard / clean -f / branch -D cannot run unattended. To undo a merge, use `git revert -m 1 --no-edit <merge>` or merge the fixed branch on top; to drop local edits, `git stash`; to delete a merged branch, `git branch -d`; to replace a remote branch, push a new branch name. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "Denied (G4): force push / reset --hard / clean -f / branch -D cannot run unattended. To undo a merge, use `git revert -m 1 --no-edit <merge>` or merge the fixed branch on top; to drop local edits, `git stash`; to delete a merged branch, `git branch -d`; to replace a remote branch, push a new branch name. If only the user can decide, leave the question in chat and carry on with work it does not block; do not wait for an answer."
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-session.publish": "warned"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "after_compact_plan_reminder",
+      "hook": "after.py",
+      "event": {
+        "hook_event_name": "SessionStart",
+        "source": "compact"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"Reminder (A4): context was just compacted. Re-read the plan file <HOME>/.agent-runs/_plans/<slug>/plan.md (Project: sample-v2/plan.md) and write the current recovery point there before continuing.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "SessionStart",
+              "additionalContext": "Reminder (A4): context was just compacted. Re-read the plan file <HOME>/.agent-runs/_plans/<slug>/plan.md (Project: sample-v2/plan.md) and write the current recovery point there before continuing."
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-session.publish": "warned"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "after_large_context_stamp",
+      "hook": "after.py",
+      "event": {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "session_id": "fake-ctx",
+        "transcript_path": "<WORK>/transcript-large.jsonl",
+        "tool_input": {
+          "command": "echo ok"
+        },
+        "tool_response": {}
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PostToolUse\", \"additionalContext\": \"Reminder (A3): context is above ~150k tokens. Update the plan file <HOME>/.agent-runs/_plans/<slug>/plan.md (Project: sample-v2/plan.md) with the recovery point and hand over to a new session.\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PostToolUse",
+              "additionalContext": "Reminder (A3): context is above ~150k tokens. Update the plan file <HOME>/.agent-runs/_plans/<slug>/plan.md (Project: sample-v2/plan.md) with the recovery point and hand over to a new session."
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "after_bad_event_json",
+      "hook": "after.py",
+      "event": null,
+      "input_kind": "raw",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "permission_absent_denied",
+      "hook": "permission.py",
+      "event": {
+        "tool_name": "Bash"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"PermissionRequest\", \"decision\": {\"behavior\": \"deny\", \"message\": \"Denied (P1): this needs a confirmation dialog, and the user is away so nobody would answer it. Use an alternative that needs no confirmation (for example `git revert -m 1` instead of `git reset --hard`, a new output folder instead of overwriting). If only the user can decide, leave the question in chat and carry on with work it does not block. (tool: Bash)\"}}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PermissionRequest",
+              "decision": {
+                "behavior": "deny",
+                "message": "Denied (P1): this needs a confirmation dialog, and the user is away so nobody would answer it. Use an alternative that needs no confirmation (for example `git revert -m 1` instead of `git reset --hard`, a new output folder instead of overwriting). If only the user can decide, leave the question in chat and carry on with work it does not block. (tool: Bash)"
+              }
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "permission_present_allowed",
+      "hook": "permission.py",
+      "event": {
+        "tool_name": "Bash"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "reread_compact_full_skill_and_refs",
+      "hook": "reread.py",
+      "event": {
+        "hook_event_name": "SessionStart",
+        "source": "compact",
+        "cwd": "<WORK>/baseline_root"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"\\u4e0a\\u4e0b\\u6587\\u521a\\u88ab\\u538b\\u7f29/\\u6062\\u590d\\uff0c\\u5f00\\u5de5\\u524d\\u5148\\u5b8c\\u6574\\u91cd\\u8bfb compass\\uff08source=compact\\uff09\\u3002\\n\\n## SKILL.md (<BASELINE>/SKILL.md)\\n<BASELINE_SKILL_MD sha256=f322923bcd5019350b3a0ffc557a5be198955b7333635d09d2a32f7d551fcace>\\n\\n\\u4e3b\\u7ba1\\u5fc5\\u987b\\u5b8c\\u6574\\u91cd\\u8bfb\\u4ee5\\u4e0b 7 \\u4efd\\u786c\\u89c4\\u77e9\\u53c2\\u8003\\u6587\\u4ef6\\uff08\\u5168\\u6587\\uff0c\\u4e0d\\u6311\\u6bb5\\u843d\\uff09\\u548c\\u9879\\u76ee AGENTS.md \\u7684\\u7ea2\\u7ebf\\u4e0e\\u8303\\u56f4\\u89c4\\u77e9\\uff08\\u4ec5\\u5217\\u8def\\u5f84\\uff0c\\u4e0d\\u585e\\u5168\\u6587\\uff09\\uff1a\\n- <BASELINE>/references/backends.md \\u2014 \\u6a21\\u578b\\u5206\\u5de5\\uff08\\u89c1 agents/agents.json \\u7684 roles\\uff09\\u3001\\u96be\\u5ea6\\u5224\\u65ad\\u4e0e\\u6ee1\\u5458/\\u989d\\u5ea6\\u540e\\u5907\\n- <BASELINE>/references/verification.md \\u2014 PR \\u524d\\u5ba1\\u67e5\\u3001\\u6536\\u655b\\u89c4\\u5219\\u4e0e\\u6700\\u7ec8\\u5168\\u6d4b\\u95e8\\u7981\\n- <BASELINE>/references/gates.md \\u2014 \\u5408\\u5e76\\u8bb8\\u53ef\\u3001\\u53d1\\u5e03\\u4e0e\\u6536\\u5c3e\\u590d\\u76d8\\n- <BASELINE>/references/worker-sessions.md \\u2014 \\u6d3e\\u6d3b\\u3001wait/receipt \\u4e0e user_hooks \\u5f00\\u5173\\n- <BASELINE>/references/plan-format.md \\u2014 \\u4efb\\u52a1\\u56fe\\u3001\\u5207\\u7247\\u89c4\\u6a21\\u4e0e\\u8ba1\\u5212\\u6062\\u590d\\u70b9\\n- <BASELINE>/references/supervisor-style.md \\u2014 \\u4e3b\\u7ba1\\u6c9f\\u901a\\u3001\\u6bcf\\u8f6e\\u5524\\u9192\\u8282\\u594f\\u3001\\u590d\\u5ba1 brief \\u4e0e\\u88c1\\u51b3\\n- <BASELINE>/references/review-verdict.md \\u2014 \\u5bf9\\u6297\\u5f0f\\u56de\\u5f52\\u5ba1\\u67e5\\u6807\\u51c6\\u3001\\u5b9a\\u7ea7\\u4e0e VERDICT \\u89c4\\u5219\\n- \\u9879\\u76ee\\u6839\\u76ee\\u5f55 AGENTS.md \\u2014 \\u7ea2\\u7ebf\\u4e0e\\u8303\\u56f4\\u89c4\\u77e9\\n\\u6700\\u8981\\u7d27\\u7684\\u56db\\u6761\\u89c4\\u77e9\\uff1a\\u6309\\u4e2a\\u4eba\\u4ea4\\u6613\\u771f\\u5b9e\\u8def\\u5f84\\u5b9a\\u4fee\\u4e0d\\u4fee\\uff1b\\u4e0d\\u7eb5\\u5bb9\\u8fc7\\u5ea6\\u9632\\u5fa1\\uff0c\\u78b0\\u4e0d\\u5230\\u7684\\u8f93\\u5165\\u53ea\\u6c42\\u7ed3\\u679c\\u4e00\\u81f4\\u6216\\u53d7\\u63a7\\u62d2\\u7edd\\uff1b\\u7f55\\u89c1\\u8fb9\\u89d2\\u8bb0\\u6e05\\u5355\\uff1b\\u540c\\u4e00\\u5904\\u8fde\\u7eed\\u4e24\\u8f6e\\u5192\\u7f55\\u89c1\\u7ec4\\u5408\\u5c31\\u6536\\u6210\\u4e00\\u6761\\u4fdd\\u5b88\\u89c4\\u5219\\uff0c\\u5e76\\u5199\\u660e\\u54ea\\u4e9b\\u771f\\u5b9e\\u4ea4\\u6613\\u4ecd\\u5fc5\\u987b\\u653e\\u884c\\u3002\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "SessionStart",
+              "additionalContext": "上下文刚被压缩/恢复，开工前先完整重读 compass（source=compact）。\n\n## SKILL.md (<BASELINE>/SKILL.md)\n<BASELINE_SKILL_MD sha256=f322923bcd5019350b3a0ffc557a5be198955b7333635d09d2a32f7d551fcace>\n\n主管必须完整重读以下 7 份硬规矩参考文件（全文，不挑段落）和项目 AGENTS.md 的红线与范围规矩（仅列路径，不塞全文）：\n- <BASELINE>/references/backends.md — 模型分工（见 agents/agents.json 的 roles）、难度判断与满员/额度后备\n- <BASELINE>/references/verification.md — PR 前审查、收敛规则与最终全测门禁\n- <BASELINE>/references/gates.md — 合并许可、发布与收尾复盘\n- <BASELINE>/references/worker-sessions.md — 派活、wait/receipt 与 user_hooks 开关\n- <BASELINE>/references/plan-format.md — 任务图、切片规模与计划恢复点\n- <BASELINE>/references/supervisor-style.md — 主管沟通、每轮唤醒节奏、复审 brief 与裁决\n- <BASELINE>/references/review-verdict.md — 对抗式回归审查标准、定级与 VERDICT 规则\n- 项目根目录 AGENTS.md — 红线与范围规矩\n最要紧的四条规矩：按用户真实使用路径定修不修；不纵容过度防御，碰不到的输入只求结果一致或受控拒绝；罕见边角记清单；同一处连续两轮冒罕见组合就收成一条保守规则，并写明哪些真实使用仍必须放行。"
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "reread_startup_short",
+      "hook": "reread.py",
+      "event": {
+        "hook_event_name": "SessionStart",
+        "source": "startup",
+        "cwd": "<WORK>/baseline_root"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"SessionStart (startup): \\u5f00\\u5de5\\u524d\\u8bf7\\u9075\\u5b88 coding-compass \\u89c4\\u77e9\\uff0c\\u9700\\u8981\\u65f6\\u5148\\u8bfb <BASELINE>/SKILL.md\\u3002\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "SessionStart",
+              "additionalContext": "SessionStart (startup): 开工前请遵守 coding-compass 规矩，需要时先读 <BASELINE>/SKILL.md。"
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "reread_alert_truncation_ten",
+      "hook": "reread.py",
+      "event": {
+        "hook_event_name": "SessionStart",
+        "source": "startup"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"SessionStart (startup): \\u5f00\\u5de5\\u524d\\u8bf7\\u9075\\u5b88 coding-compass \\u89c4\\u77e9\\uff0c\\u9700\\u8981\\u65f6\\u5148\\u8bfb <BASELINE>/SKILL.md\\u3002\\n\\n\\u5f53\\u524d\\u672a\\u5904\\u7406\\u7684\\u8fd0\\u7ef4\\u62a5\\u8b66\\uff0812 \\u6761\\uff09\\nfake-key-0 daily synthetic alert 0\\nfake-key-1 daily synthetic alert 1\\nfake-key-2 daily synthetic alert 2\\nfake-key-3 daily synthetic alert 3\\nfake-key-4 daily synthetic alert 4\\nfake-key-5 daily synthetic alert 5\\nfake-key-6 daily synthetic alert 6\\nfake-key-7 daily synthetic alert 7\\nfake-key-8 daily synthetic alert 8\\nfake-key-9 daily synthetic alert 9\\n\\u53e6\\u6709 2 \\u6761\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "SessionStart",
+              "additionalContext": "SessionStart (startup): 开工前请遵守 coding-compass 规矩，需要时先读 <BASELINE>/SKILL.md。\n\n当前未处理的运维报警（12 条）\nfake-key-0 daily synthetic alert 0\nfake-key-1 daily synthetic alert 1\nfake-key-2 daily synthetic alert 2\nfake-key-3 daily synthetic alert 3\nfake-key-4 daily synthetic alert 4\nfake-key-5 daily synthetic alert 5\nfake-key-6 daily synthetic alert 6\nfake-key-7 daily synthetic alert 7\nfake-key-8 daily synthetic alert 8\nfake-key-9 daily synthetic alert 9\n另有 2 条"
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "reread_corrupt_alert_state_skipped",
+      "hook": "reread.py",
+      "event": {
+        "hook_event_name": "SessionStart",
+        "source": "startup"
+      },
+      "input_kind": "json",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"SessionStart (startup): \\u5f00\\u5de5\\u524d\\u8bf7\\u9075\\u5b88 coding-compass \\u89c4\\u77e9\\uff0c\\u9700\\u8981\\u65f6\\u5148\\u8bfb <BASELINE>/SKILL.md\\u3002\"}}\n",
+          "stderr": "",
+          "hook_output": {
+            "hookSpecificOutput": {
+              "hookEventName": "SessionStart",
+              "additionalContext": "SessionStart (startup): 开工前请遵守 coding-compass 规矩，需要时先读 <BASELINE>/SKILL.md。"
+            }
+          }
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    },
+    {
+      "id": "reread_bad_event_json",
+      "hook": "reread.py",
+      "event": null,
+      "input_kind": "raw",
+      "steps": [
+        {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "hook_output": null
+        }
+      ],
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      },
+      "notes": "No local.json exists; this is the old no-config behaviour."
+    }
+  ],
+  "watch_all_cases": [
+    {
+      "id": "watch_unread_latest_turn",
+      "script": "compass-watch-all",
+      "session": "sid-read",
+      "exit_code": 0,
+      "stdout": "unread finished: fake-run-unread(SUCCESS)\n[fake-run-unread] SUCCESS <WORK>/runs/fake-run-unread/turns/002/result.json\nwait-exit=0 at <NOW>\n",
+      "stderr": "",
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      }
+    },
+    {
+      "id": "watch_queued_still_active",
+      "script": "compass-watch-all",
+      "session": "sid-queue",
+      "exit_code": 0,
+      "stdout": "watching: fake-run-queue\n",
+      "stderr": "",
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      }
+    },
+    {
+      "id": "watch_session_isolation",
+      "script": "compass-watch-all",
+      "session": "sid-mine",
+      "exit_code": 0,
+      "stdout": "watching: fake-run-mine\n",
+      "stderr": "",
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      }
+    },
+    {
+      "id": "watch_ops_alert_daily",
+      "script": "compass-watch-all",
+      "session": "sid-ops",
+      "exit_code": 0,
+      "stdout": "[ops-alert] fake-ops-key daily daily synthetic\n",
+      "stderr": "",
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      }
+    },
+    {
+      "id": "watch_ops_alert_escalates_once",
+      "script": "compass-watch-all",
+      "session": "sid-ops",
+      "exit_code": 0,
+      "stdout": "[ops-alert] fake-ops-key immediate escalated synthetic\n",
+      "stderr": "",
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      }
+    },
+    {
+      "id": "watch_ops_alert_downgrade_quiet",
+      "script": "compass-watch-all",
+      "session": "sid-ops",
+      "exit_code": 0,
+      "stdout": "watching: fake-run-ops\n",
+      "stderr": "",
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      }
+    },
+    {
+      "id": "watch_corrupt_ops_state_skipped",
+      "script": "compass-watch-all",
+      "session": "sid-corrupt",
+      "exit_code": 0,
+      "stdout": "watching: fake-run-corrupt\n",
+      "stderr": "",
+      "state_files": {
+        "fake-ctx.ctx": "warned",
+        "fake-ctx.reread": "",
+        "fake-session.publish": "warned",
+        "present": "present"
+      }
+    }
+  ],
+  "stop_guard_cases": [
+    {
+      "id": "stop_guard_blocks_mine_only",
+      "event": {
+        "session_id": "sid-mine",
+        "stop_hook_active": false
+      },
+      "exit_code": 0,
+      "stdout": "{\n  \"decision\": \"block\",\n  \"reason\": \"铁律：本会话 worker 仍在跑或排队但没有挂等待: fake-run-mine。先用 Bash run_in_background 运行 ~/.local/bin/compass-watch-all（每次重扫本会话在跑/排队/未读终态 worker，30 分钟上限），再结束本轮。\"\n}\n",
+      "stderr": "",
+      "hook_output": {
+        "decision": "block",
+        "reason": "铁律：本会话 worker 仍在跑或排队但没有挂等待: fake-run-mine。先用 Bash run_in_background 运行 ~/.local/bin/compass-watch-all（每次重扫本会话在跑/排队/未读终态 worker，30 分钟上限），再结束本轮。"
+      }
+    },
+    {
+      "id": "stop_guard_other_session_allowed",
+      "event": {
+        "session_id": "sid-none",
+        "stop_hook_active": false
+      },
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "hook_output": null
+    },
+    {
+      "id": "stop_guard_unread_mine_blocks",
+      "event": {
+        "session_id": "sid-mine",
+        "stop_hook_active": false
+      },
+      "exit_code": 0,
+      "stdout": "{\n  \"decision\": \"block\",\n  \"reason\": \"铁律：本会话 worker fake-run-unread 已交卷但回执未读。先读回执并裁定下一步；读完用 agy-task.py receipt --id <id> 标已读，或用 agy-task.py dismiss --id <id> --why <理由> 标成已处理，再结束本轮。\"\n}\n",
+      "stderr": "",
+      "hook_output": {
+        "decision": "block",
+        "reason": "铁律：本会话 worker fake-run-unread 已交卷但回执未读。先读回执并裁定下一步；读完用 agy-task.py receipt --id <id> 标已读，或用 agy-task.py dismiss --id <id> --why <理由> 标成已处理，再结束本轮。"
+      }
+    },
+    {
+      "id": "stop_guard_unread_read_allowed",
+      "event": {
+        "session_id": "sid-mine",
+        "stop_hook_active": false
+      },
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "hook_output": null
+    },
+    {
+      "id": "stop_guard_unread_dismissed_allowed",
+      "event": {
+        "session_id": "sid-mine",
+        "stop_hook_active": false
+      },
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "hook_output": null
+    },
+    {
+      "id": "stop_guard_unread_other_session_allowed",
+      "event": {
+        "session_id": "sid-none",
+        "stop_hook_active": false
+      },
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "hook_output": null
+    },
+    {
+      "id": "stop_guard_unread_warns_when_active",
+      "event": {
+        "session_id": "sid-mine",
+        "stop_hook_active": true
+      },
+      "exit_code": 0,
+      "stdout": "{\n  \"systemMessage\": \"警告：本会话 worker fake-run-unread 已交卷但回执未读\"\n}\n",
+      "stderr": "",
+      "hook_output": null
+    }
+  ],
+  "notify_cases": {
+    "schema_version": 1,
+    "cases": [
+      {
+        "id": "ntfy_missing_topic_skips_and_present_topic_uses_fake_sender",
+        "exit_code": 0,
+        "stderr": "",
+        "observations": {
+          "missing_ok": false,
+          "present_ok": true,
+          "stderr": "",
+          "sent": [
+            {
+              "url": "https://ntfy.sh/",
+              "method": "POST",
+              "body": "{\"topic\": \"<TOPIC>\", \"title\": \"t\", \"message\": \"m\"}"
+            }
+          ]
+        }
+      }
+    ],
+    "network_calls": 0
+  },
+  "host_counter_cases": {
+    "schema_version": 1,
+    "cases": [
+      {
+        "id": "procfs_resident_candidates_measured_not_fixed",
+        "exit_code": 0,
+        "stderr": "",
+        "observations": {
+          "busy_seconds": 2.7,
+          "processes": [
+            {
+              "pid": 101,
+              "executable": "procfs:rustdesk",
+              "seconds": 0.15,
+              "created": 1000.0
+            },
+            {
+              "pid": 100,
+              "executable": "procfs:gnome-fake",
+              "seconds": 0.15,
+              "created": 1000.0
+            }
+          ]
+        }
+      }
+    ],
+    "sample_note": "Synthetic procfs tree; unrelated python3 is excluded and CPU is measured from counters."
+  }
+}

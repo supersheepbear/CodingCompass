@@ -1,0 +1,909 @@
+{
+  "roles": {
+    "worker": "opencode/relay/deepseek-v4.1-flash-1214",
+    "worker_hard": "opencode/relay/deepseek-v4.1-flash-1214",
+    "worker_high_risk": "opencode/relay/deepseek-v4.1-flash-1214",
+    "card_writer": "opencode/relay/deepseek-v4.1-flash-1214",
+    "card_writer_fallbacks": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ],
+    "pre_reviewers": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214"
+    ],
+    "reviewer": "codex/gpt-6.2-sol",
+    "round1_reviewers": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ],
+    "round1_reviewers_medium": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ],
+    "round1_reviewers_low": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214"
+    ],
+    "round1_reviewers_structural": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ],
+    "architecture_reviewer": "codex/gpt-6.2-sol",
+    "fallback_architecture_reviewers": [
+      "codex/gpt-6.1-sol"
+    ],
+    "pr_writer": "opencode/relay/deepseek-v4.1-flash-1214",
+    "roundtable": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214"
+    ],
+    "roundtable_optional": [],
+    "fallback_workers": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ],
+    "fallback_reviewers": [
+      "codex/gpt-6.2-sol",
+      "codex/gpt-6.1-sol"
+    ],
+    "seat_fallbacks": {
+      "codex/gpt-6.2-sol": [
+        "codex/gpt-6.1-sol"
+      ],
+      "agy/gemini-4-neon-high": []
+    },
+    "strong_models": [
+      "codex/gpt-6.2-sol",
+      "codex/gpt-6.1-sol",
+      "agy/gemini-4-neon-high",
+      "claude/claude-opus-5-5",
+      "claude/claude-sonnet-5-5"
+    ]
+  },
+  "roles_note": "Current roles, seats, strong/weak eligibility, and fallback chains follow the local.json overrides of roles and task_fallbacks, the derived permission rules, and each model's review_class/account_tier (query with agy-task.py roles); rules are in references/backends.md.",
+  "max_parallel_tickets": 5,
+  "repair_policy": {
+    "mode": "convergence",
+    "hard_cap_rounds": 8,
+    "hard_cap_hours": 3,
+    "extended_cap_rounds": 16,
+    "extended_cap_hours": 6,
+    "formal_reviewer_fixed": true
+  },
+  "repair_enforcement": {
+    "long_test_seconds": 120,
+    "src_net_warn_lines": 150,
+    "test_time_warn_ratio": 0.5,
+    "path_prefixes": {
+      "src": [
+        "src/"
+      ],
+      "tests": [
+        "tests/"
+      ],
+      "tools": [
+        "benchmarks/"
+      ]
+    },
+    "test_command_patterns": [
+      "pytest",
+      "unittest",
+      "rehearsal"
+    ]
+  },
+  "fallback_when": "When opencode hits rate limits, exhausted quota, network outages, or key authentication failures, fall back to commandcode automatically (opencode rotates to its next key first and only falls back to commandcode after all keys are cooling down). Command Code exit code 10 (quota exhausted) or 5 (rate limited), or 2 failures on the same ticket, also switch to fallback; record the reason with --why when switching.",
+  "benchmark": "None",
+  "agents": {
+    "codex": {
+      "command": "codex",
+      "max_parallel": 12,
+      "models": {
+        "gpt-6.1-sol": {
+          "channel": "the channel currently configured for codex",
+          "effort": "high",
+          "role": "Strong-model fallback seat (roles.seat_fallbacks, roles.fallback_reviewers); see review_class=strong for allowed uses; do not use fast mode and do not set model_context_window=50000.",
+          "bench": "Original channel: coding 9/9, review 6/7, 1.5 minutes; tier 2: decisive set 3/3; tier 1: 4/9, deprecated",
+          "review_class": "strong",
+          "review_identity": "codex/sol",
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "sol",
+            "codex",
+            "openai",
+            "gpt",
+            "flash"
+          ]
+        },
+        "gpt-6-luna": {
+          "channel": "codex",
+          "effort": "max",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "coding 4/9 (often misreads the interface), review 6/7, 2.6 minutes",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "sol",
+            "codex",
+            "openai",
+            "gpt",
+            "flash"
+          ]
+        },
+        "gpt-6.2-sol": {
+          "channel": "the channel currently configured for codex",
+          "effort": "high",
+          "role": "Current strong model and card-writing/formal-review/roundtable seat; see roles, review_class=strong, and the derived permission rules for allowed uses, review tier, and fallback chains; do not use fast mode or set model_context_window=50000; rotate across profiles configured locally.",
+          "bench": "Not benchmarked",
+          "review_class": "strong",
+          "review_identity": "codex/sol",
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "sol",
+            "codex",
+            "openai",
+            "gpt",
+            "flash"
+          ]
+        }
+      },
+      "max_per_profile": 2,
+      "default_model": "gpt-6.2-sol"
+    },
+    "agy": {
+      "command": "agy",
+      "use_aswap": false,
+      "max_parallel": 16,
+      "max_per_account": 6,
+      "pinned_max_per_account": 10,
+      "models": {
+        "gemini-4-neon-high": {
+          "channel": "Premium account pool (see account_tiers.json); unit price about twice Hydrogen, shares Gemini quota",
+          "effort": "high",
+          "role": "Strong-model fallback seat (roles.seat_fallbacks, fallback_reviewers; replacing an original strong seat requires recording the basis); see account_tier=premium and review_class=strong for allowed uses, account tier, and review eligibility.",
+          "bench": "Not benchmarked yet",
+          "review_class": "strong",
+          "review_identity": "agy/neon",
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "premium",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "gemini-4-hydrogen-high": {
+          "channel": "Mostly the cheap account pool; once cheap accounts are used up, premium accounts may be used (see account_tiers.json); price is about 1/3 of Carbon",
+          "effort": "high",
+          "role": "Documentation and plan-writing seat (roles.pr_writer) and diagnosis/investigation candidate; see account_tier=cheap (premium accounts may be borrowed by tier after cheap accounts run out) and review_class=none for allowed uses, account tier, and review eligibility.",
+          "bench": "Prior measured summary: simple function smoke 1 correct, 4 seconds; one fix task completed in round 3 with review PASS once, 14 minutes (another model timed out at 75/45 minutes across two rounds); one regression fix completed, +2/−1 with repo-wide same-test sweep, 6 minutes; one read-only investigation completed with line numbers and official docs, 8 minutes; similar small fixes usually take 8–15 minutes, one comparison model took 34 minutes",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "cheap",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "gemini-4-carbon-medium": {
+          "channel": "Premium account pool (see account_tiers.json)",
+          "effort": "medium",
+          "role": "Non-default: investigation or manual selection only; see account_tier=premium and review_class=none for allowed uses and account tier.",
+          "bench": "Not benchmarked",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "premium",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "gemini-4-carbon-high": {
+          "channel": "Premium account pool (see account_tiers.json)",
+          "effort": "high",
+          "role": "Non-default: manual selection when higher reasoning effort is needed; see account_tier=premium for allowed uses and account tier.",
+          "bench": "Not benchmarked",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "premium",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "gemini-4-argon-medium": {
+          "channel": "Premium account pool (see account_tiers.json)",
+          "effort": "medium",
+          "role": "Non-default: manual selection only; see account_tier=premium for allowed uses and account tier.",
+          "bench": "Not benchmarked",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "premium",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "gemini-4-argon-high": {
+          "channel": "Premium account pool (see account_tiers.json)",
+          "effort": "high",
+          "role": "Non-default: manual selection when higher reasoning effort is needed; see account_tier=premium for allowed uses and account tier.",
+          "bench": "Not benchmarked; to be filled in after supervisor observation on a real project",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "premium",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "claude-opus-5-5-high": {
+          "channel": "Premium account pool (see account_tiers.json)",
+          "effort": "high",
+          "role": "Non-default: manual selection or explicit local configuration only; automatic optional roundtable seats and fallback chains no longer include this seat; see account_tier=premium and review_class=none for allowed uses and account tier.",
+          "bench": "Not benchmarked; to be filled in after supervisor observation on a real project",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "premium",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google",
+            "claude",
+            "opus"
+          ]
+        },
+        "claude-sonnet-5-5-high": {
+          "channel": "Premium account pool (see account_tiers.json)",
+          "effort": "high",
+          "role": "Non-default: small manually selected investigation tasks only; see account_tier=premium for allowed uses and account tier.",
+          "bench": "Not benchmarked; to be filled in after supervisor observation on a real project",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "premium",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "gemini-3.8-flash-medium": {
+          "channel": "Cheap account pool: safe to dispatch freely for investigation, inventory, and second opinions",
+          "effort": "medium",
+          "role": "Low-cost investigation and smoke fallback: only for investigation, inventory, smoke tests, and second opinions; not in the main fallback chains and no review role; see account_tier=cheap.",
+          "bench": "coding 9/9, 8.9 minutes, about 10x the steps of sol",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "cheap",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        },
+        "gemini-3.8-flash-high": {
+          "channel": "Cheap account pool: safe to dispatch freely for investigation, inventory, and second opinions",
+          "effort": "high",
+          "role": "Low-cost investigation analyst: only for investigation, smoke tests, and second opinions; no review seat; see account_tier=cheap.",
+          "bench": "review 6/7, about 11 minutes",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": "cheap",
+          "anonymous_tokens": [
+            "gemini",
+            "neon",
+            "hydrogen",
+            "carbon",
+            "argon",
+            "google"
+          ]
+        }
+      },
+      "default_model": "gemini-4-hydrogen-high"
+    },
+    "claude": {
+      "command": "claude",
+      "max_parallel": 4,
+      "models": {
+        "claude-opus-5-5": {
+          "channel": "Local Claude Code (~/.local/bin/claude, Claude subscription account; shares the same account's 5-hour and 7-day quota with the supervisor session)",
+          "effort": "high",
+          "role": "Non-default strong model: manual selection or explicit local configuration only; automatic review fallback chains no longer include this seat; shares local Claude quota with the supervisor; see review_class=strong.",
+          "bench": "Not benchmarked",
+          "review_class": "strong",
+          "review_identity": "claude/opus",
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "claude",
+            "opus",
+            "sonnet",
+            "anthropic"
+          ]
+        },
+        "claude-sonnet-5-5": {
+          "channel": "Local Claude Code (same as above, same account quota)",
+          "effort": "high",
+          "role": "Non-default: manual selection or explicit local configuration only; automatic card-writing fallback chains no longer include this seat; does not write code or docs; allowed uses are determined by local configuration.",
+          "bench": "Not benchmarked",
+          "review_class": "strong",
+          "review_identity": "claude/sonnet",
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "claude",
+            "opus",
+            "sonnet",
+            "anthropic"
+          ]
+        }
+      },
+      "default_model": "claude-opus-5-5"
+    },
+    "pi": {
+      "command": "pi",
+      "max_parallel": 4,
+      "models": {
+        "grok-relay/grok-4.7": {
+          "channel": "Cheap (same price as relay sol)",
+          "effort": "medium",
+          "role": "Non-default: online investigation, smoke tests, or manual selection only; not a default review or roundtable seat; allowed uses are determined by local configuration.",
+          "bench": "review 7/7 (best among cheap models), coding 5/7, 6 minutes",
+          "review_class": "none",
+          "review_identity": "pi/grok",
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "codexcn/gpt-5.6-luna": {
+          "channel": "codexcn",
+          "effort": "max",
+          "role": "Non-default: manual investigation selection only; allowed uses are determined by local configuration.",
+          "bench": "review 7/7, coding 4/5, slow (about 10 minutes)",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "relay/gpt-6.1-sol": {
+          "channel": "Cheap tier 1",
+          "effort": "medium",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "coding 3/8, review 3/7 (not equivalent to the original channel)",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "deepseek-relay/deepseek-v4.1-flash": {
+          "channel": "Cheap",
+          "effort": "medium",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "coding 4/7, review about 2/7, fast",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "openrouter/deepseek/deepseek-v4.1-flash": {
+          "channel": "Official tier 2 (more expensive than cheap)",
+          "effort": "medium",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "decisive set: 2 of 3 correct (book-store wrong)",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "openrouter/deepseek/deepseek-v4.1-flash-1017": {
+          "channel": "Official",
+          "effort": "medium",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "decisive set: 1 of 3 correct; ship review 2/2",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "claude-relay/claude-sonnet-5-5": {
+          "channel": "Cheap (2x price)",
+          "effort": "",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "coding 4/4, review 0/5; effort omitted (model decides)",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "claude-relay/claude-opus-5-5": {
+          "channel": "Cheap (4x price)",
+          "effort": "",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "coding 0/4, review 0/5; effort omitted (model decides)",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        },
+        "glm/glm-5.3-flash": {
+          "channel": "glm",
+          "effort": "medium",
+          "role": "Non-default: allowed uses are determined by local configuration.",
+          "bench": "Slowest; review missed the most serious issue and was withdrawn from testing midway",
+          "review_class": "none",
+          "review_identity": null,
+          "executor_note_roles": [],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "grok",
+            "pi",
+            "gpt",
+            "flash"
+          ]
+        }
+      },
+      "default_model": "grok-relay/grok-4.7"
+    },
+    "opencode": {
+      "command": "opencode",
+      "max_parallel": 20,
+      "models": {
+        "relay/deepseek-v4.1-flash": {
+          "channel": "relay (set the endpoint in ~/.config/opencode/opencode.json and read the key from the MY_API_KEY environment variable)",
+          "effort": "high",
+          "role": "Compatible executor channel (kept for already-started runs and review-evidence compatibility with the same review_identity): see review_class=executor and task_fallbacks for allowed uses, executor status, and review eligibility; rate limits, network failures, and auth failures fall back along the chain.",
+          "bench": "Not benchmarked",
+          "review_class": "executor",
+          "review_identity": "opencode/deepseek",
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek"
+          ]
+        },
+        "relay/deepseek-v4.1-flash-eco": {
+          "channel": "relay (set the endpoint in ~/.config/opencode/opencode.json and read the key from the MY_API_KEY environment variable)",
+          "effort": "high",
+          "role": "Default executor and pre-review/facet-review/roundtable seat: implements from cards, fixes issues, and reviews by facet; see review_class=executor and task_fallbacks for allowed uses, executor eligibility, and fallback chains.",
+          "bench": "Not benchmarked",
+          "review_class": "executor",
+          "review_identity": "opencode/deepseek",
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek"
+          ]
+        },
+        "relay/deepseek-v4.1-flash-1214": {
+          "channel": "relay (set the endpoint in ~/.config/opencode/opencode.json and read the key from the MY_API_KEY environment variable)",
+          "effort": "high",
+          "role": "Default executor and pre-review/facet-review/roundtable seat: implements from cards, fixes issues, and reviews by facet; see review_class=executor and task_fallbacks for allowed uses, executor eligibility, and fallback chains.",
+          "bench": "Not benchmarked",
+          "review_class": "executor",
+          "review_identity": "opencode/deepseek",
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek"
+          ]
+        },
+        "relay/deepseek-v4.1-flash-eco-1214": {
+          "channel": "relay (set the endpoint in ~/.config/opencode/opencode.json and read the key from the MY_API_KEY environment variable)",
+          "effort": "high",
+          "role": "Default executor and pre-review/facet-review/roundtable seat: implements from cards, fixes issues, and reviews by facet; see review_class=executor and task_fallbacks for allowed uses, executor eligibility, and fallback chains.",
+          "bench": "Not benchmarked",
+          "review_class": "executor",
+          "review_identity": "opencode/deepseek",
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek"
+          ]
+        }
+      },
+      "default_model": "relay/deepseek-v4.1-flash-1214"
+    },
+    "zcode": {
+      "command": "zcode",
+      "max_parallel": 10,
+      "models": {
+        "ds-flash-eco": {
+          "channel": "ZCode with an odkey DeepSeek key (provider config maps to upstream deepseek-v4.1-flash-eco)",
+          "effort": "high",
+          "role": "Switchable DeepSeek executor backend alongside opencode; see review_class=executor for allowed uses; its review results are not interchangeable with opencode.",
+          "bench": "To be filled in after observing on real projects",
+          "review_class": "executor",
+          "review_identity": null,
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek"
+          ]
+        }
+      },
+      "default_model": "ds-flash-eco"
+    },
+    "commandcode": {
+      "command": "command-code",
+      "max_parallel": 8,
+      "models": {
+        "deepseek/deepseek-v4.1-flash": {
+          "channel": "Command Code monthly plan ($10/month; unused quota expires)",
+          "effort": "high",
+          "role": "Fallback executor channel (roles.fallback_workers): takes over coding, fixes, pre-review, and investigation via task_fallbacks when the primary channel is unavailable, with a different review_identity; see review_class=executor for allowed uses.",
+          "bench": "Not benchmarked",
+          "review_class": "executor",
+          "review_identity": "commandcode/deepseek",
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek",
+            "command code"
+          ]
+        },
+        "deepseek/deepseek-v4.1-flash-fast": {
+          "channel": "Command Code monthly plan ($10/month; unused quota expires)",
+          "effort": "high",
+          "role": "Fallback fast channel (manual selection only): implements from cards, fixes issues, reviews, and tests, but does not write docs; see review_class=executor.",
+          "bench": "Prior measured summary: smoke returned SMOKE-OK once in 5.6 seconds; narrow well-scoped tasks completed with usable quality in 10–40 minutes (task count unrecorded); formal benchmark pending",
+          "review_class": "executor",
+          "review_identity": "commandcode/deepseek",
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek",
+            "command code"
+          ]
+        },
+        "deepseek/deepseek-v4-flash-fast": {
+          "channel": "Command Code monthly plan ($10/month; unused quota expires)",
+          "effort": "high",
+          "role": "Fallback executor channel: takes over via task_fallbacks when the primary channel is unavailable; implements from cards, fixes issues, pre-reviews, and joins roundtables, but does not write docs; see review_class=executor.",
+          "bench": "Prior measured summary: smoke 1 correct, 4 seconds; one time-format review facet delivered with line-by-line checks and grep evidence, 2 minutes (a comparison model timed out repeatedly on the same facet)",
+          "review_class": "executor",
+          "review_identity": "commandcode/deepseek",
+          "executor_note_roles": [
+            "worker",
+            "worker_hard",
+            "worker_high_risk",
+            "pre_reviewer",
+            "reviewer",
+            "roundtable",
+            "investigation"
+          ],
+          "network": true,
+          "account_tier": null,
+          "anonymous_tokens": [
+            "deepseek",
+            "command code"
+          ]
+        }
+      },
+      "default_model": "deepseek/deepseek-v4.1-flash"
+    }
+  },
+  "schema_version": 2,
+  "call_aliases": {
+    "sol": "codex/gpt-6.2-sol",
+    "sol2": "codex/gpt-6.1-sol",
+    "neon": "agy/gemini-4-neon-high",
+    "hydrogen": "agy/gemini-4-hydrogen-high",
+    "deepseek": "opencode/relay/deepseek-v4.1-flash-1214",
+    "opus": "claude/claude-opus-5-5",
+    "grok": "pi/grok-relay/grok-4.7"
+  },
+  "replacement_rules": {
+    "codex/gpt-6.2-sol": {
+      "codex/gpt-6.1-sol": {
+        "allowed": true,
+        "require_basis": false
+      }
+    },
+    "agy/gemini-4-neon-high": {}
+  },
+  "task_fallbacks": {
+    "worker": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ],
+    "worker_hard": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ],
+    "worker_high_risk": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ],
+    "investigation": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ],
+    "reviewer": [
+      "codex/gpt-6.1-sol"
+    ],
+    "card_writer": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ],
+    "architecture_reviewer": [
+      "codex/gpt-6.1-sol"
+    ],
+    "pr_writer": [],
+    "roundtable": [
+      "commandcode/deepseek/deepseek-v4.1-flash",
+      "commandcode/deepseek/deepseek-v4-flash-fast"
+    ]
+  },
+  "smoke_targets": {
+    "agy": "agy/gemini-3.8-flash-high",
+    "codex": "codex/gpt-6.2-sol",
+    "pi": "pi/grok-relay/grok-4.7"
+  },
+  "repair_diagnosis": {
+    "seats": [
+      "codex/gpt-6.2-sol",
+      "agy/gemini-4-hydrogen-high",
+      "agy/gemini-4-hydrogen-high"
+    ],
+    "synthesis": "agy/claude-opus-5-5-high"
+  },
+  "legacy_review_policy": {
+    "baseline_sha": "d1ef23986919941f8db27dcce9aac097a41cd4c0",
+    "config_fingerprint": "2dd8aa141abd3f6434f6bfe3a7d2625f17fe867f384140c9df60c8639ec0f548",
+    "formal_reviewer_fixed": true,
+    "risk_tiers": {
+      "high": [
+        "codex/gpt-6.1-sol",
+        "opencode/relay/deepseek-v4.1-flash-eco",
+        "opencode/relay/deepseek-v4.1-flash-eco",
+        "opencode/relay/deepseek-v4.1-flash-eco"
+      ],
+      "medium": [
+        "codex/gpt-6.1-sol",
+        "opencode/relay/deepseek-v4.1-flash-eco",
+        "opencode/relay/deepseek-v4.1-flash-eco"
+      ],
+      "low": [
+        "codex/gpt-6.1-sol",
+        "opencode/relay/deepseek-v4.1-flash-eco"
+      ],
+      "structural": [
+        "codex/gpt-6.1-sol",
+        "codex/gpt-6.1-sol",
+        "opencode/relay/deepseek-v4.1-flash-eco",
+        "opencode/relay/deepseek-v4.1-flash-eco",
+        "opencode/relay/deepseek-v4.1-flash-eco"
+      ]
+    },
+    "strong_models": [
+      "codex/gpt-6.2-sol",
+      "codex/gpt-6.1-sol",
+      "agy/gemini-4-neon-high",
+      "claude/claude-opus-5-5",
+      "claude/claude-sonnet-5-5"
+    ],
+    "seat_fallbacks": {
+      "codex/gpt-6.1-sol": [
+        "codex/gpt-6.2-sol",
+        "agy/gemini-4-neon-high",
+        "claude/claude-opus-5-5"
+      ],
+      "agy/gemini-4-neon-high": [
+        "claude/claude-opus-5-5"
+      ]
+    },
+    "fallback_reviewers": [
+      "codex/gpt-6.1-sol",
+      "codex/gpt-6.2-sol",
+      "agy/gemini-4-neon-high",
+      "claude/claude-opus-5-5"
+    ],
+    "reviewer_requirements": {
+      "reviewer": "codex/gpt-6.1-sol",
+      "architecture_reviewer": "codex/gpt-6.1-sol",
+      "roundtable": [
+        "codex/gpt-6.1-sol",
+        "codex/gpt-6.1-sol",
+        "opencode/relay/deepseek-v4.1-flash-eco",
+        "opencode/relay/deepseek-v4.1-flash-eco"
+      ]
+    },
+    "evidence_identities": {
+      "sol": {
+        "codex/gpt-6.2-sol": "codex/gpt-6.1-sol"
+      },
+      "deepseek": {
+        "opencode/relay/deepseek-v4.1-flash": "opencode/relay/deepseek-v4.1-flash-eco",
+        "opencode/relay/deepseek-v4.1-flash-eco": "opencode/relay/deepseek-v4.1-flash-1214"
+      }
+    }
+  }
+}

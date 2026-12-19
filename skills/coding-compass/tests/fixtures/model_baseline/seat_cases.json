@@ -1,0 +1,1414 @@
+{
+  "cases": [
+    {
+      "id": "high_full_independent",
+      "kind": "normal",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    },
+    {
+      "id": "medium_full_independent",
+      "kind": "normal",
+      "risk": "medium",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": true,
+        "refusal": "ok"
+      }
+    },
+    {
+      "id": "low_full_independent",
+      "kind": "normal",
+      "risk": "low",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    },
+    {
+      "id": "structural_full_independent",
+      "kind": "normal",
+      "risk": "structural",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    },
+    {
+      "id": "high_missing_one_seat",
+      "kind": "normal",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    },
+    {
+      "id": "high_duplicate_session",
+      "kind": "normal",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-shared",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-shared",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    },
+    {
+      "id": "high_old_eco_recognition",
+      "kind": "normal",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-eco",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-eco",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        },
+        "r3": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-eco",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:03:00+00:00",
+              "ended_at": "2026-11-30T12:03:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r3": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": true,
+        "refusal": "ok"
+      }
+    },
+    {
+      "id": "high_commandcode_not_opencode",
+      "kind": "normal",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "commandcode",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "commandcode",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        },
+        "r3": {
+          "agent": "commandcode",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:03:00+00:00",
+              "ended_at": "2026-11-30T12:03:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": false,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": false,
+            "used_fallback": false
+          },
+          "r3": {
+            "authorized": false,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    },
+    {
+      "id": "high_first_direct_fallback",
+      "kind": "normal",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "codex",
+          "model": "gpt-6.1-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        },
+        "r3": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:03:00+00:00",
+              "ended_at": "2026-11-30T12:03:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r3": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": true,
+        "refusal": "ok"
+      }
+    },
+    {
+      "id": "low_strong_swap_with_basis",
+      "kind": "normal",
+      "risk": "low",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "agy",
+          "model": "gemini-4-neon-high",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ],
+          "replaces_seat": "codex/gpt-6.2-sol"
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": false,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": true,
+        "refusal": "ok"
+      }
+    },
+    {
+      "id": "low_strong_swap_without_basis",
+      "kind": "normal",
+      "risk": "low",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "agy",
+          "model": "gemini-4-neon-high",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": false,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    },
+    {
+      "id": "high_fail_then_repair_pass",
+      "kind": "normal",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "FAIL",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            },
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:10:00+00:00",
+              "ended_at": "2026-11-30T12:10:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-repair-1",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:10:00+00:00",
+              "ended_at": "2026-11-30T12:10:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-repair-2",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:11:00+00:00",
+              "ended_at": "2026-11-30T12:11:01+00:00"
+            }
+          ]
+        },
+        "r3": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-repair-3",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:12:00+00:00",
+              "ended_at": "2026-11-30T12:12:01+00:00"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r3": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": true,
+        "refusal": "ok"
+      }
+    },
+    {
+      "id": "structural_old_sha_small_change_reuse",
+      "kind": "normal",
+      "risk": "structural",
+      "head": "@1",
+      "review_ids": [
+        "r_sol",
+        "r_neon",
+        "r_ds1",
+        "r_ds2",
+        "r_ds3"
+      ],
+      "runs": {
+        "r_sol": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-reuse-sol",
+          "turns": [
+            {
+              "verdict": "FAIL",
+              "status": "SUCCESS",
+              "head_sha": "@0",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            },
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "@1",
+              "started_at": "2026-11-30T12:10:00+00:00",
+              "ended_at": "2026-11-30T12:10:01+00:00"
+            }
+          ]
+        },
+        "r_neon": {
+          "agent": "agy",
+          "model": "gemini-4-neon-high",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-reuse-neon",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "@0",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ],
+          "replaces_seat": "codex/gpt-6.2-sol"
+        },
+        "r_ds1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-reuse-ds1",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "@0",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            },
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "@1",
+              "started_at": "2026-11-30T12:10:00+00:00",
+              "ended_at": "2026-11-30T12:10:01+00:00"
+            }
+          ]
+        },
+        "r_ds2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-reuse-ds2",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "@0",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r_ds3": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-reuse-ds3",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "@0",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        }
+      },
+      "git": {
+        "commits": [
+          {
+            "message": "base",
+            "files": {
+              "pkg/a/mod.py": "line = 1\n"
+            }
+          },
+          {
+            "message": "small",
+            "files": {
+              "pkg/a/mod.py": "line = 2\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "authorized": {
+          "r_sol": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r_neon": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r_ds1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r_ds2": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r_ds3": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": true,
+        "refusal": "ok"
+      }
+    },
+    {
+      "id": "known_defect_all_strong_seats_removed",
+      "kind": "known_defect",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "config_patch": {
+        "roles": {
+          "reviewer": "opencode/relay/deepseek-v4.1-flash-1214",
+          "round1_reviewers": [
+            "opencode/relay/deepseek-v4.1-flash-1214",
+            "opencode/relay/deepseek-v4.1-flash-1214",
+            "opencode/relay/deepseek-v4.1-flash-1214"
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {},
+        "check_reviews": false,
+        "refusal": "known_defect_rejected"
+      }
+    },
+    {
+      "id": "known_defect_unqualified_first_fallback",
+      "kind": "known_defect",
+      "risk": "low",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "agy",
+          "model": "gemini-4-hydrogen-high",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:01:00+00:00",
+              "ended_at": "2026-11-30T12:01:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": null,
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        }
+      },
+      "config_patch": {
+        "roles": {
+          "seat_fallbacks": {
+            "codex/gpt-6.2-sol": [
+              "agy/gemini-4-hydrogen-high"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "authorized": {},
+        "check_reviews": false,
+        "refusal": "known_defect_rejected"
+      }
+    },
+    {
+      "id": "known_defect_reduced_lineup_erases_fail",
+      "kind": "known_defect",
+      "risk": "high",
+      "head": "1111111aaaaaaa",
+      "review_ids": [
+        "r0",
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "runs": {
+        "r0": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-kd3-sol",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:02:00+00:00",
+              "ended_at": "2026-11-30T12:02:01+00:00"
+            }
+          ]
+        },
+        "r1": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-kd3-ds1",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:03:00+00:00",
+              "ended_at": "2026-11-30T12:03:01+00:00"
+            }
+          ]
+        },
+        "r2": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-kd3-ds2",
+          "turns": [
+            {
+              "verdict": "PASS",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:04:00+00:00",
+              "ended_at": "2026-11-30T12:04:01+00:00"
+            }
+          ]
+        },
+        "r3": {
+          "agent": "opencode",
+          "model": "relay/deepseek-v4.1-flash-1214",
+          "group": "review",
+          "latest_status": "SUCCESS",
+          "conversation_id": "cid-kd3-ds3",
+          "turns": [
+            {
+              "verdict": "FAIL",
+              "status": "SUCCESS",
+              "head_sha": "1111111aaaaaaa",
+              "started_at": "2026-11-30T12:00:00+00:00",
+              "ended_at": "2026-11-30T12:00:01+00:00"
+            }
+          ]
+        }
+      },
+      "config_patch": {
+        "roles": {
+          "round1_reviewers": [
+            "codex/gpt-6.2-sol",
+            "opencode/relay/deepseek-v4.1-flash-1214",
+            "opencode/relay/deepseek-v4.1-flash-1214"
+          ]
+        }
+      },
+      "expected": {
+        "authorized": {
+          "r0": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r1": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r2": {
+            "authorized": true,
+            "used_fallback": false
+          },
+          "r3": {
+            "authorized": true,
+            "used_fallback": false
+          }
+        },
+        "check_reviews": false,
+        "refusal": "lineup_refusal"
+      }
+    }
+  ]
+}

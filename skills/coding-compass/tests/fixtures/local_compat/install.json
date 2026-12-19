@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "70f204af05fd1034d7817f7c3c92367c39560aa8",
+  "no_local_json_migration": true,
+  "no_local_json_note": "The baseline installer has no local.json migration; cards 02/03 add it. This fixture never pretends the old installer migrated local settings.",
+  "cases": [
+    {
+      "id": "empty_home",
+      "input_settings": null,
+      "exit_code": 0,
+      "stderr": "",
+      "changes": [
+        "copied guard.py",
+        "copied after.py",
+        "copied permission.py",
+        "copied write_checks.py",
+        "copied reread.py",
+        "copied platform_ops.py",
+        "copied platform_process.py",
+        "copied compass-stop-guard to ~/.local/bin",
+        "copied compass-watch-all to ~/.local/bin",
+        "updated settings.json (env + hooks)"
+      ],
+      "settings": {
+        "env": {
+          "GIT_TERMINAL_PROMPT": "0",
+          "GCM_INTERACTIVE": "never",
+          "GIT_EDITOR": "true",
+          "GIT_PAGER": "cat",
+          "PAGER": "cat",
+          "GH_PROMPT_DISABLED": "1"
+        },
+        "hooks": {
+          "PermissionRequest": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PreToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "startup|resume|compact|clear",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                  "timeout": 30
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "registrations": {
+        "PermissionRequest": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PreToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PostToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "startup|resume|compact|clear",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                "timeout": 30
+              }
+            ]
+          }
+        ]
+      },
+      "backups": [],
+      "output_tree": {
+        "files": [
+          {
+            "path": ".claude/hooks/after.py",
+            "sha256": "43c3dc0f1cb6e1405c2a22eaa7198589f377e2ca97234f55c6b86ae013141842",
+            "bytes": 12936
+          },
+          {
+            "path": ".claude/hooks/guard.py",
+            "sha256": "9d870e247e49828acd9c2ce8d031c87227c2ee2878e5b413e8f8f0597778358b",
+            "bytes": 9694
+          },
+          {
+            "path": ".claude/hooks/permission.py",
+            "sha256": "da6b7c3ab014814c80fc0bdc5fce37b3cacba4bbbcec4bb71a37418c82682dc1",
+            "bytes": 1812
+          },
+          {
+            "path": ".claude/hooks/platform_ops.py",
+            "sha256": "229be87a0d71e4fd8012ec7851d8f5d3890853807d147dffb088a863e9f6513e",
+            "bytes": 8623
+          },
+          {
+            "path": ".claude/hooks/platform_process.py",
+            "sha256": "a29022774d224ab8927a901ed8cbb2e285dde685b88e9b620d3237e6f1f0502b",
+            "bytes": 11498
+          },
+          {
+            "path": ".claude/hooks/reread.py",
+            "sha256": "f3fc7d8dddeef8b8acf4e4f4ec868a157c68d38ef80afb76d90489ab5f0d6d14",
+            "bytes": 7731
+          },
+          {
+            "path": ".claude/hooks/write_checks.py",
+            "sha256": "fa117866b82d5291c973a48b13d2c13a09fdd8931aaca12ae2a6b61a66be3f16",
+            "bytes": 7746
+          },
+          {
+            "path": ".claude/settings.json",
+            "sha256": "ac4b0d1238fcbdbf496ca084404914b2ff3a8426a925b746754285e9dd2bda3e",
+            "bytes": 1433
+          },
+          {
+            "path": ".local/bin/compass-stop-guard",
+            "sha256": "ed6d789a4f3aaaee1f7de0776698c544a837df6c98a96466de5f23a7a823b0a0",
+            "bytes": 2281
+          },
+          {
+            "path": ".local/bin/compass-watch-all",
+            "sha256": "55d9190b244a319cc642733f77c36b44107804ff6f1bcdf38ea07fff352ca98f",
+            "bytes": 12273
+          }
+        ]
+      }
+    },
+    {
+      "id": "second_install_idempotent",
+      "input_settings": null,
+      "exit_code": 0,
+      "stderr": "",
+      "changes": [
+        "copied guard.py",
+        "copied after.py",
+        "copied permission.py",
+        "copied write_checks.py",
+        "copied reread.py",
+        "copied platform_ops.py",
+        "copied platform_process.py",
+        "copied compass-stop-guard to ~/.local/bin",
+        "copied compass-watch-all to ~/.local/bin",
+        "updated settings.json (env + hooks)",
+        "--- second run ---",
+        "already up to date"
+      ],
+      "settings": {
+        "env": {
+          "GIT_TERMINAL_PROMPT": "0",
+          "GCM_INTERACTIVE": "never",
+          "GIT_EDITOR": "true",
+          "GIT_PAGER": "cat",
+          "PAGER": "cat",
+          "GH_PROMPT_DISABLED": "1"
+        },
+        "hooks": {
+          "PermissionRequest": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PreToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "startup|resume|compact|clear",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                  "timeout": 30
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "registrations": {
+        "PermissionRequest": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PreToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PostToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "startup|resume|compact|clear",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                "timeout": 30
+              }
+            ]
+          }
+        ]
+      },
+      "backups": [],
+      "output_tree": {
+        "files": [
+          {
+            "path": ".claude/hooks/after.py",
+            "sha256": "43c3dc0f1cb6e1405c2a22eaa7198589f377e2ca97234f55c6b86ae013141842",
+            "bytes": 12936
+          },
+          {
+            "path": ".claude/hooks/guard.py",
+            "sha256": "9d870e247e49828acd9c2ce8d031c87227c2ee2878e5b413e8f8f0597778358b",
+            "bytes": 9694
+          },
+          {
+            "path": ".claude/hooks/permission.py",
+            "sha256": "da6b7c3ab014814c80fc0bdc5fce37b3cacba4bbbcec4bb71a37418c82682dc1",
+            "bytes": 1812
+          },
+          {
+            "path": ".claude/hooks/platform_ops.py",
+            "sha256": "229be87a0d71e4fd8012ec7851d8f5d3890853807d147dffb088a863e9f6513e",
+            "bytes": 8623
+          },
+          {
+            "path": ".claude/hooks/platform_process.py",
+            "sha256": "a29022774d224ab8927a901ed8cbb2e285dde685b88e9b620d3237e6f1f0502b",
+            "bytes": 11498
+          },
+          {
+            "path": ".claude/hooks/reread.py",
+            "sha256": "f3fc7d8dddeef8b8acf4e4f4ec868a157c68d38ef80afb76d90489ab5f0d6d14",
+            "bytes": 7731
+          },
+          {
+            "path": ".claude/hooks/write_checks.py",
+            "sha256": "fa117866b82d5291c973a48b13d2c13a09fdd8931aaca12ae2a6b61a66be3f16",
+            "bytes": 7746
+          },
+          {
+            "path": ".claude/settings.json",
+            "sha256": "ac4b0d1238fcbdbf496ca084404914b2ff3a8426a925b746754285e9dd2bda3e",
+            "bytes": 1433
+          },
+          {
+            "path": ".local/bin/compass-stop-guard",
+            "sha256": "ed6d789a4f3aaaee1f7de0776698c544a837df6c98a96466de5f23a7a823b0a0",
+            "bytes": 2281
+          },
+          {
+            "path": ".local/bin/compass-watch-all",
+            "sha256": "55d9190b244a319cc642733f77c36b44107804ff6f1bcdf38ea07fff352ca98f",
+            "bytes": 12273
+          }
+        ]
+      }
+    },
+    {
+      "id": "legacy_python_migrated",
+      "input_settings": {
+        "hooks": {
+          "PreToolUse": [
+            {
+              "matcher": "Bash",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "changes": [
+        "copied guard.py",
+        "copied after.py",
+        "copied permission.py",
+        "copied write_checks.py",
+        "copied reread.py",
+        "copied platform_ops.py",
+        "copied platform_process.py",
+        "copied compass-stop-guard to ~/.local/bin",
+        "copied compass-watch-all to ~/.local/bin",
+        "updated settings.json (env + hooks)"
+      ],
+      "settings": {
+        "hooks": {
+          "PreToolUse": [
+            {
+              "matcher": "Bash",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            }
+          ],
+          "PermissionRequest": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "startup|resume|compact|clear",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                  "timeout": 30
+                }
+              ]
+            }
+          ]
+        },
+        "env": {
+          "GIT_TERMINAL_PROMPT": "0",
+          "GCM_INTERACTIVE": "never",
+          "GIT_EDITOR": "true",
+          "GIT_PAGER": "cat",
+          "PAGER": "cat",
+          "GH_PROMPT_DISABLED": "1"
+        }
+      },
+      "registrations": {
+        "PreToolUse": [
+          {
+            "matcher": "Bash",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                "timeout": 20
+              }
+            ]
+          }
+        ],
+        "PermissionRequest": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PostToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "startup|resume|compact|clear",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                "timeout": 30
+              }
+            ]
+          }
+        ]
+      },
+      "backups": [
+        "settings.json.bak-<STAMP>"
+      ],
+      "output_tree": {
+        "files": [
+          {
+            "path": ".claude/hooks/after.py",
+            "sha256": "43c3dc0f1cb6e1405c2a22eaa7198589f377e2ca97234f55c6b86ae013141842",
+            "bytes": 12936
+          },
+          {
+            "path": ".claude/hooks/guard.py",
+            "sha256": "9d870e247e49828acd9c2ce8d031c87227c2ee2878e5b413e8f8f0597778358b",
+            "bytes": 9694
+          },
+          {
+            "path": ".claude/hooks/permission.py",
+            "sha256": "da6b7c3ab014814c80fc0bdc5fce37b3cacba4bbbcec4bb71a37418c82682dc1",
+            "bytes": 1812
+          },
+          {
+            "path": ".claude/hooks/platform_ops.py",
+            "sha256": "229be87a0d71e4fd8012ec7851d8f5d3890853807d147dffb088a863e9f6513e",
+            "bytes": 8623
+          },
+          {
+            "path": ".claude/hooks/platform_process.py",
+            "sha256": "a29022774d224ab8927a901ed8cbb2e285dde685b88e9b620d3237e6f1f0502b",
+            "bytes": 11498
+          },
+          {
+            "path": ".claude/hooks/reread.py",
+            "sha256": "f3fc7d8dddeef8b8acf4e4f4ec868a157c68d38ef80afb76d90489ab5f0d6d14",
+            "bytes": 7731
+          },
+          {
+            "path": ".claude/hooks/write_checks.py",
+            "sha256": "fa117866b82d5291c973a48b13d2c13a09fdd8931aaca12ae2a6b61a66be3f16",
+            "bytes": 7746
+          },
+          {
+            "path": ".claude/settings.json",
+            "sha256": "2e66c3255655133a66a0a82506b45832e3dcd3b0b42fa93f1828ba14d73edbe6",
+            "bytes": 1436
+          },
+          {
+            "path": ".claude/settings.json.bak-<STAMP>",
+            "sha256": "596705705a1b2a0593793e7b274e240b93daf66d1a548df83689f8962401a6cf",
+            "bytes": 369
+          },
+          {
+            "path": ".local/bin/compass-stop-guard",
+            "sha256": "ed6d789a4f3aaaee1f7de0776698c544a837df6c98a96466de5f23a7a823b0a0",
+            "bytes": 2281
+          },
+          {
+            "path": ".local/bin/compass-watch-all",
+            "sha256": "55d9190b244a319cc642733f77c36b44107804ff6f1bcdf38ea07fff352ca98f",
+            "bytes": 12273
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand_edited_registration_kept",
+      "input_settings": {
+        "hooks": {
+          "PreToolUse": [
+            {
+              "matcher": "Bash",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python -u \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            },
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "other-tool \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "changes": [
+        "copied guard.py",
+        "copied after.py",
+        "copied permission.py",
+        "copied write_checks.py",
+        "copied reread.py",
+        "copied platform_ops.py",
+        "copied platform_process.py",
+        "copied compass-stop-guard to ~/.local/bin",
+        "copied compass-watch-all to ~/.local/bin",
+        "updated settings.json (env + hooks)"
+      ],
+      "settings": {
+        "hooks": {
+          "PreToolUse": [
+            {
+              "matcher": "Bash",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python -u \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            },
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "other-tool \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            }
+          ],
+          "PermissionRequest": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "startup|resume|compact|clear",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                  "timeout": 30
+                }
+              ]
+            }
+          ]
+        },
+        "env": {
+          "GIT_TERMINAL_PROMPT": "0",
+          "GCM_INTERACTIVE": "never",
+          "GIT_EDITOR": "true",
+          "GIT_PAGER": "cat",
+          "PAGER": "cat",
+          "GH_PROMPT_DISABLED": "1"
+        }
+      },
+      "registrations": {
+        "PreToolUse": [
+          {
+            "matcher": "Bash",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python -u \"<HOME>/.claude/hooks/guard.py\"",
+                "timeout": 20
+              }
+            ]
+          },
+          {
+            "matcher": "Read",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "other-tool \"<HOME>/.claude/hooks/guard.py\"",
+                "timeout": 20
+              }
+            ]
+          }
+        ],
+        "PermissionRequest": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PostToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "startup|resume|compact|clear",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                "timeout": 30
+              }
+            ]
+          }
+        ]
+      },
+      "backups": [
+        "settings.json.bak-<STAMP>"
+      ],
+      "output_tree": {
+        "files": [
+          {
+            "path": ".claude/hooks/after.py",
+            "sha256": "43c3dc0f1cb6e1405c2a22eaa7198589f377e2ca97234f55c6b86ae013141842",
+            "bytes": 12936
+          },
+          {
+            "path": ".claude/hooks/guard.py",
+            "sha256": "9d870e247e49828acd9c2ce8d031c87227c2ee2878e5b413e8f8f0597778358b",
+            "bytes": 9694
+          },
+          {
+            "path": ".claude/hooks/permission.py",
+            "sha256": "da6b7c3ab014814c80fc0bdc5fce37b3cacba4bbbcec4bb71a37418c82682dc1",
+            "bytes": 1812
+          },
+          {
+            "path": ".claude/hooks/platform_ops.py",
+            "sha256": "229be87a0d71e4fd8012ec7851d8f5d3890853807d147dffb088a863e9f6513e",
+            "bytes": 8623
+          },
+          {
+            "path": ".claude/hooks/platform_process.py",
+            "sha256": "a29022774d224ab8927a901ed8cbb2e285dde685b88e9b620d3237e6f1f0502b",
+            "bytes": 11498
+          },
+          {
+            "path": ".claude/hooks/reread.py",
+            "sha256": "f3fc7d8dddeef8b8acf4e4f4ec868a157c68d38ef80afb76d90489ab5f0d6d14",
+            "bytes": 7731
+          },
+          {
+            "path": ".claude/hooks/write_checks.py",
+            "sha256": "fa117866b82d5291c973a48b13d2c13a09fdd8931aaca12ae2a6b61a66be3f16",
+            "bytes": 7746
+          },
+          {
+            "path": ".claude/settings.json",
+            "sha256": "cde6870a3f56555232bd07870e32c9603e6cbcd6d8e025b21a236dee270d0d23",
+            "bytes": 1663
+          },
+          {
+            "path": ".claude/settings.json.bak-<STAMP>",
+            "sha256": "4c407848095035c0853aa616f2410da1ea67b4cb57a8f60d6228ae1835b42b9a",
+            "bytes": 714
+          },
+          {
+            "path": ".local/bin/compass-stop-guard",
+            "sha256": "ed6d789a4f3aaaee1f7de0776698c544a837df6c98a96466de5f23a7a823b0a0",
+            "bytes": 2281
+          },
+          {
+            "path": ".local/bin/compass-watch-all",
+            "sha256": "55d9190b244a319cc642733f77c36b44107804ff6f1bcdf38ea07fff352ca98f",
+            "bytes": 12273
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate_registration_collapsed",
+      "input_settings": {
+        "hooks": {
+          "PreToolUse": [
+            {
+              "matcher": "Bash",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            },
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "changes": [
+        "copied guard.py",
+        "copied after.py",
+        "copied permission.py",
+        "copied write_checks.py",
+        "copied reread.py",
+        "copied platform_ops.py",
+        "copied platform_process.py",
+        "copied compass-stop-guard to ~/.local/bin",
+        "copied compass-watch-all to ~/.local/bin",
+        "updated settings.json (env + hooks)"
+      ],
+      "settings": {
+        "hooks": {
+          "PreToolUse": [
+            {
+              "matcher": "Bash|Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 20
+                }
+              ]
+            }
+          ],
+          "PermissionRequest": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "startup|resume|compact|clear",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                  "timeout": 30
+                }
+              ]
+            }
+          ]
+        },
+        "env": {
+          "GIT_TERMINAL_PROMPT": "0",
+          "GCM_INTERACTIVE": "never",
+          "GIT_EDITOR": "true",
+          "GIT_PAGER": "cat",
+          "PAGER": "cat",
+          "GH_PROMPT_DISABLED": "1"
+        }
+      },
+      "registrations": {
+        "PreToolUse": [
+          {
+            "matcher": "Bash|Read",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/guard.py\"",
+                "timeout": 20
+              }
+            ]
+          }
+        ],
+        "PermissionRequest": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/permission.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PostToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/after.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "SessionStart": [
+          {
+            "matcher": "startup|resume|compact|clear",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"<HOME>/.claude/hooks/reread.py\"",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"<HOME>/.local/bin/compass-stop-guard\"",
+                "timeout": 30
+              }
+            ]
+          }
+        ]
+      },
+      "backups": [
+        "settings.json.bak-<STAMP>"
+      ],
+      "output_tree": {
+        "files": [
+          {
+            "path": ".claude/hooks/after.py",
+            "sha256": "43c3dc0f1cb6e1405c2a22eaa7198589f377e2ca97234f55c6b86ae013141842",
+            "bytes": 12936
+          },
+          {
+            "path": ".claude/hooks/guard.py",
+            "sha256": "9d870e247e49828acd9c2ce8d031c87227c2ee2878e5b413e8f8f0597778358b",
+            "bytes": 9694
+          },
+          {
+            "path": ".claude/hooks/permission.py",
+            "sha256": "da6b7c3ab014814c80fc0bdc5fce37b3cacba4bbbcec4bb71a37418c82682dc1",
+            "bytes": 1812
+          },
+          {
+            "path": ".claude/hooks/platform_ops.py",
+            "sha256": "229be87a0d71e4fd8012ec7851d8f5d3890853807d147dffb088a863e9f6513e",
+            "bytes": 8623
+          },
+          {
+            "path": ".claude/hooks/platform_process.py",
+            "sha256": "a29022774d224ab8927a901ed8cbb2e285dde685b88e9b620d3237e6f1f0502b",
+            "bytes": 11498
+          },
+          {
+            "path": ".claude/hooks/reread.py",
+            "sha256": "f3fc7d8dddeef8b8acf4e4f4ec868a157c68d38ef80afb76d90489ab5f0d6d14",
+            "bytes": 7731
+          },
+          {
+            "path": ".claude/hooks/write_checks.py",
+            "sha256": "fa117866b82d5291c973a48b13d2c13a09fdd8931aaca12ae2a6b61a66be3f16",
+            "bytes": 7746
+          },
+          {
+            "path": ".claude/settings.json",
+            "sha256": "53c85db650705ead71ba579bea631ad1fcdf4d46a091d1d03936f163100fc9c6",
+            "bytes": 1441
+          },
+          {
+            "path": ".claude/settings.json.bak-<STAMP>",
+            "sha256": "eeb271e6f78daf1b3d27c2a2cd1ecdc0717b3b88225432c697a2be71aedfbeb0",
+            "bytes": 713
+          },
+          {
+            "path": ".local/bin/compass-stop-guard",
+            "sha256": "ed6d789a4f3aaaee1f7de0776698c544a837df6c98a96466de5f23a7a823b0a0",
+            "bytes": 2281
+          },
+          {
+            "path": ".local/bin/compass-watch-all",
+            "sha256": "55d9190b244a319cc642733f77c36b44107804ff6f1bcdf38ea07fff352ca98f",
+            "bytes": 12273
+          }
+        ]
+      }
+    }
+  ],
+  "windows_case": {
+    "id": "windows_skip_shell",
+    "platform": "simulated win32 on POSIX test host",
+    "exit_code": 0,
+    "stderr": "",
+    "observations": {
+      "changes": [
+        "copied guard.py",
+        "copied after.py",
+        "copied permission.py",
+        "copied write_checks.py",
+        "copied reread.py",
+        "copied platform_ops.py",
+        "copied platform_process.py",
+        "updated settings.json (env + hooks)"
+      ],
+      "settings": {
+        "env": {
+          "GIT_TERMINAL_PROMPT": "0",
+          "GCM_INTERACTIVE": "never",
+          "GIT_EDITOR": "true",
+          "GIT_PAGER": "cat",
+          "PAGER": "cat",
+          "GH_PROMPT_DISABLED": "1"
+        },
+        "hooks": {
+          "PermissionRequest": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python \"<HOME>/.claude/hooks/permission.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PreToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python \"<HOME>/.claude/hooks/guard.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "*",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python \"<HOME>/.claude/hooks/after.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ],
+          "SessionStart": [
+            {
+              "matcher": "startup|resume|compact|clear",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "python \"<HOME>/.claude/hooks/reread.py\"",
+                  "timeout": 10
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "shell_exists": false
+    }
+  },
+  "migration_inventory": {
+    "legacy_values": {
+      "schema_version": 1,
+      "agents": {
+        "codex": {
+          "profiles": "<symbol:codex_private_profiles>",
+          "max_per_profile": "<int from old source>"
+        },
+        "agy": {
+          "models": "<symbol:six_model_account_bindings>"
+        }
+      },
+      "connections": "<symbol:connections_override_structure>",
+      "accounts": {
+        "premium_accounts": "<symbol:premium_account_list>"
+      },
+      "notify": {
+        "topic_file": "<symbol:notify_topic_file_path>"
+      },
+      "hooks": {
+        "state_dir": "<symbol:hooks_state_dir>",
+        "present_file": "<symbol:hooks_present_file>",
+        "frozen_paths": "<symbol:frozen_path_list>",
+        "supervisor_code_roots": "<symbol:supervisor_code_root_list>"
+      },
+      "ops": {
+        "state_dir": "<symbol:ops_state_dir>",
+        "seen_dir": "<symbol:ops_seen_dir>"
+      },
+      "board": {
+        "directory": "<symbol:board_directory>",
+        "url": "<symbol:board_url>",
+        "ticket_repositories": "<symbol:prefix_to_repo_mapping>"
+      },
+      "host": {
+        "resident_process_names": "<symbol:resident_process_names>",
+        "resident_process_prefixes": "<symbol:resident_process_prefixes>"
+      }
+    },
+    "field_sources": [
+      {
+        "path": "agents.codex.profiles",
+        "source": "baseline agents/agents.json agents.codex.profiles",
+        "value": "<symbol:codex_private_profiles>"
+      },
+      {
+        "path": "agents.agy.models.*.account",
+        "source": "baseline agents/agents.json six agy model account fields",
+        "value": "<symbol:six_model_account_bindings>"
+      },
+      {
+        "path": "accounts.premium_accounts",
+        "source": "baseline agents/account_tiers.json premium_accounts",
+        "value": "<symbol:premium_account_list>"
+      },
+      {
+        "path": "notify.topic_file",
+        "source": "baseline scripts/notify.py NTFY_TOPIC_FILE",
+        "value": "<symbol:notify_topic_file_path>"
+      },
+      {
+        "path": "hooks.*, ops.*, board.*, host.*",
+        "source": "baseline hook/board/counter constants and environment defaults",
+        "value": "<symbol:synthetic_field_group>"
+      },
+      {
+        "path": "codex failover/environment effective list",
+        "source": "supervisor confirms in the install environment from the old version; not captured here",
+        "value": "<symbol:supervisor_confirmed>"
+      }
+    ],
+    "run_directory": "not a migration field; existing AGY_TASK_RUNS_DIR/default rules only"
+  },
+  "profile_account_comparison": {
+    "fake_mapping": {
+      "codex_profiles": [
+        "fake-profile-1",
+        "fake-profile-2"
+      ],
+      "agy_model_accounts": {
+        "gemini-4-carbon-medium": "fake-account-1",
+        "gemini-4-carbon-high": "fake-account-2",
+        "gemini-4-argon-medium": "fake-account-3",
+        "gemini-4-argon-high": "fake-account-4",
+        "claude-opus-5-5-high": "fake-account-5",
+        "claude-sonnet-5-5-high": "fake-account-6"
+      },
+      "premium_accounts": [
+        "fake-premium-1",
+        "fake-premium-2"
+      ],
+      "cheap_accounts": [
+        "fake-cheap-1"
+      ],
+      "note": "Synthetic stand-ins; real identities and profile names are not copied into the fixture."
+    },
+    "observations": {
+      "get_agent_limits": {
+        "max_parallel": 6,
+        "max_per_account": null,
+        "pinned_max_per_account": 6,
+        "max_turns": null,
+        "profiles": [
+          "fake-profile-1",
+          "fake-profile-2"
+        ],
+        "max_per_profile": 2
+      },
+      "check_spawn_concurrency": {
+        "ok": true,
+        "profile": "fake-profile-1"
+      },
+      "relay_pick": "fake-profile-2",
+      "model_accounts": {
+        "gemini-4-carbon-medium": "fake-account-1",
+        "gemini-4-carbon-high": "fake-account-2",
+        "gemini-4-argon-medium": "fake-account-3",
+        "gemini-4-argon-high": "fake-account-4",
+        "claude-opus-5-5-high": "fake-account-5",
+        "claude-sonnet-5-5-high": "fake-account-6"
+      },
+      "select_account": {
+        "premium_neon": [
+          true,
+          "fake-premium-1"
+        ],
+        "cheap_hydrogen": [
+          true,
+          "fake-cheap-1"
+        ]
+      },
+      "build_cmd": [
+        "codex",
+        "-p",
+        "fake-profile-1",
+        "exec",
+        "--json",
+        "--skip-git-repo-check",
+        "-s",
+        "workspace-write",
+        "--dangerously-bypass-hook-trust",
+        "-c",
+        "shell_environment_policy.set.UV_CACHE_DIR=\"<WORK>/tmp/coding-compass-uv-cache\"",
+        "-c",
+        "shell_environment_policy.set.POLARS_SKIP_CPU_CHECK=\"1\"",
+        "-C",
+        "<WORK>",
+        "-m",
+        "fake-model",
+        "-o",
+        "<WORK>/turn-profile/last_message.txt",
+        "--add-dir",
+        "<WORK>/tmp",
+        "-"
+      ]
+    },
+    "baseline_priority": {
+      "codex_env": "CODEX_FAILOVER_FALLBACK_PROFILES overrides config profiles when config_path is None",
+      "old_failover_file": "CODEX_HOME/failover.toml fallback_profiles overrides config profiles when config_path is None",
+      "config": "agents.codex.profiles used otherwise",
+      "account": "model-level agy account binding wins in select_account; account_tier drives premium/cheap pool"
+    },
+    "a2_new_acceptance": {
+      "status": "not verified in this baseline",
+      "required_priority": "non-empty environment > local explicit list (including []) > old failover file > []"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+# Stop hook: refuse to end a turn while this session's active/queued compass workers have no live waiter,
+# or while this session has finished workers whose receipts are still unread.
+input=$(cat)
+sid=$(printf '%s' "$input" | jq -r '.session_id // empty' 2>/dev/null)
+# Without a session id, fall back to every active worker on the machine and keep the old
+# behaviour of not blocking on unread receipts.
+scan=$(python3 - "$sid" "$0" <<'EOF'
+import json, os, shlex, sys, time
+from pathlib import Path
+_SCRIPT = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(sys.argv[0]).resolve()
+for _folder in (_SCRIPT.parent, _SCRIPT.parent.parent / "scripts", _SCRIPT.parent.parent / "lib" / "compass"):
+    if (_folder / "compass_local.py").is_file() or (_folder / "compass_unread.py").is_file():
+        sys.path.insert(0, str(_folder))
+        break
+try:
+    import compass_local
+except ImportError:
+    compass_local = None
+if compass_local is not None:
+    try:
+        compass_local.load_local_config()
+    except compass_local.LocalConfigError as exc:
+        print(f"local configuration error: {exc}", file=sys.stderr)
+try:
+    import compass_unread
+except ImportError as exc:
+    print(f"compass hook module error: {exc}", file=sys.stderr)
+    raise SystemExit(0)
+sid = sys.argv[1] if len(sys.argv) > 1 else ""
+runs_root = os.environ.get("COMPASS_WATCH_RUNS_DIR") or os.environ.get("AGY_TASK_RUNS_DIR") or "~/.agent-runs"
+runs_path = Path(os.path.expanduser(runs_root))
+default_age = 0.0 if sid else compass_unread.DEFAULT_UNREAD_MAX_AGE_NO_SID
+max_unread_age = compass_unread.parse_float_env("COMPASS_WATCH_UNREAD_MAX_AGE", default_age)
+active, unread = compass_unread.scan_runs(
+    runs_path, sid, max_unread_age, time.time()
+)
+if not sid:
+    unread = {}
+runs_flag = ""
+if os.environ.get("COMPASS_WATCH_RUNS_DIR") or os.environ.get("AGY_TASK_RUNS_DIR"):
+    runs_flag = f" --runs-dir {shlex.quote(str(runs_path))}"
+
+
+def _roundtable_id(group):
+    if not isinstance(group, str) or not group.startswith("roundtable:"):
+        return None
+    rest = group[len("roundtable:"):]
+    return rest.rsplit(":", 1)[0] if ":" in rest else rest
+
+active_roundtables = []
+for group in active.values():
+    rt_id = _roundtable_id(group)
+    if rt_id and rt_id not in active_roundtables:
+        active_roundtables.append(rt_id)
+active_roundtables.sort()
+unread_roundtables = {}
+for run_id, entry in unread.items():
+    rt_id = _roundtable_id(entry[2])
+    if rt_id:
+        unread_roundtables[run_id] = rt_id
+print(json.dumps({"active": sorted(active), "unread": sorted(unread), "runs_flag": runs_flag,
+                  "active_roundtables": active_roundtables,
+                  "unread_roundtables": unread_roundtables}))
+EOF
+)
+running=$(printf '%s' "$scan" | jq -r '.active // [] | join(" ")')
+unread=$(printf '%s' "$scan" | jq -r '.unread // [] | join(" ")')
+runs_flag=$(printf '%s' "$scan" | jq -r '.runs_flag // ""')
+[ -z "$running$unread" ] && exit 0
+waits=$(pgrep -af "agy-task.py wait|agy-task.py roundtable|tail.*--pid" | grep -v compass-stop-guard)
+words=$(pgrep -af "compass-watch-all|watch-all.sh" | grep -v compass-stop-guard | tr -s ' \t\n' ' ')
+rts=$(pgrep -af "agy-task.py roundtable" | grep -v compass-stop-guard)
+if [ -n "$sid" ] && [ -n "$rts" ] && [ -n "$unread" ]; then
+  rts_live=$(printf '%s\n' "$rts" | python3 -c '
+import sys
+sid = sys.argv[1]
+for line in sys.stdin:
+    parts = line.split(None, 1)
+    if not parts or not parts[0].isdigit():
+        continue
+    try:
+        env = open(f"/proc/{parts[0]}/environ", "rb").read().split(b"\0")
+    except OSError:
+        continue
+    if f"CLAUDE_CODE_SESSION_ID={sid}".encode() in env:
+        sys.stdout.write(line)
+' "$sid")
+  if [ -n "$rts_live" ]; then
+    rt_allow=$(printf '%s\n' "$rts_live" | python3 -c '
+import json, shlex, sys
+ids = set()
+for line in sys.stdin:
+    try:
+        tokens = shlex.split(line)
+    except ValueError:
+        tokens = line.split()
+    for index, token in enumerate(tokens):
+        if token == "--id" and index + 1 < len(tokens):
+            ids.add(tokens[index + 1])
+        elif token.startswith("--id="):
+            ids.add(token.split("=", 1)[1])
+print(json.dumps(sorted(ids)))
+')
+    if [ "$rt_allow" = "[]" ]; then
+      rt_allow=$(printf '%s' "$scan" | jq -c '.active_roundtables // []')
+    fi
+    if [ "$rt_allow" != "[]" ]; then
+      unread=$(printf '%s' "$scan" | jq -r --argjson allow "$rt_allow" '
+        (.unread_roundtables // {}) as $groups
+        | [ .unread[]?
+            | select((($groups[.] // null) as $id
+                | ($id != null and ($allow | index($id)) != null)) | not)
+          ]
+        | join(" ")
+      ')
+    fi
+  fi
+fi
+covered=false
+if [ -z "$sid" ]; then
+  [ -n "$waits$words" ] && covered=true
+else
+  # A live session-scoped compass-watch-all rescans dynamically and covers all runs in this session.
+  if pgrep -af "compass-watch-all" | grep -v compass-stop-guard | python3 -c 'import sys; sid = sys.argv[1]; sys.exit(0 if any(sid in line.split() for line in sys.stdin) else 1)' "$sid"; then
+    exit 0
+  fi
+  # Only a wait process started by this session counts; /proc env is the owner stamp.
+  if printf '%s\n' "$waits" | python3 -c '
+import sys
+sid = sys.argv[1]
+for line in sys.stdin:
+    parts = line.split(None, 1)
+    if not parts or not parts[0].isdigit():
+        continue
+    try:
+        env = open(f"/proc/{parts[0]}/environ", "rb").read().split(b"\0")
+    except OSError:
+        continue
+    if f"CLAUDE_CODE_SESSION_ID={sid}".encode() in env:
+        sys.exit(0)
+sys.exit(1)
+' "$sid"; then
+    covered=true
+  fi
+  if [ "$covered" = false ]; then
+    for i in $running; do [[ " $words " == *" $i "* ]] && covered=true && break; done
+  fi
+fi
+active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
+[ -n "$sid" ] && who="本会话 " || who=""
+if [ -n "$unread" ] && [ -n "$running" ] && [ "$covered" = false ]; then
+  if [ "$active" = "true" ]; then
+    jq -n --arg r "$running" --arg u "$unread" --arg w "$who" '{systemMessage: ("警告：" + $w + "worker " + $r + " 仍在跑但没有等待进程；worker " + $u + " 已交卷但回执未读")}'
+  else
+    jq -n --arg r "$running" --arg u "$unread" --arg w "$who" --arg f "$runs_flag" '{decision:"block", reason:("铁律：" + $w + "worker " + $u + " 已交卷但回执未读；worker " + $r + " 仍在跑或排队但没有挂等待。先处理未读: 先读回执并裁定下一步；读完用 agy-task.py receipt --id <id>" + $f + " 标已读，或用 agy-task.py dismiss --id <id> --why <理由>" + $f + " 标成已处理。最后再挂等待: 用 Bash run_in_background 运行 ~/.local/bin/compass-watch-all（每次重扫本会话在跑/排队/未读终态 worker，30 分钟上限）。挂等待必须是本轮最后一步。")}'
+  fi
+  exit 0
+fi
+if [ -n "$unread" ]; then
+  if [ "$active" = "true" ]; then
+    jq -n --arg u "$unread" --arg w "$who" '{systemMessage: ("警告：" + $w + "worker " + $u + " 已交卷但回执未读")}'
+  else
+    jq -n --arg u "$unread" --arg w "$who" --arg f "$runs_flag" '{decision:"block", reason:("铁律：" + $w + "worker " + $u + " 已交卷但回执未读。先读回执并裁定下一步；读完用 agy-task.py receipt --id <id>" + $f + " 标已读，或用 agy-task.py dismiss --id <id> --why <理由>" + $f + " 标成已处理，再结束本轮。")}'
+  fi
+  exit 0
+fi
+[ "$covered" = true ] && exit 0
+if [ "$running" ]; then
+  if [ "$active" = "true" ]; then
+    jq -n --arg r "$running" --arg w "$who" '{systemMessage: ("警告：" + $w + "worker " + $r + " 仍在跑但没有等待进程")}'
+  else
+    jq -n --arg r "$running" --arg w "$who" '{decision:"block", reason:("铁律：" + $w + "worker 仍在跑或排队但没有挂等待: " + $r + "。先用 Bash run_in_background 运行 ~/.local/bin/compass-watch-all（每次重扫本会话在跑/排队/未读终态 worker，30 分钟上限），再结束本轮。")}'
+  fi
+fi

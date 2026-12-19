@@ -1,0 +1,6297 @@
+{
+ "baseline_sha": "d1ef23986919941f8db27dcce9aac097a41cd4c0",
+ "source": "ship_review_checks.is_authorized_reviewer_run",
+ "targets": [
+  "codex/gpt-6.1-sol",
+  "codex/gpt-6.2-sol",
+  "agy/gemini-4-neon-high",
+  "claude/claude-opus-5-5",
+  "opencode/relay/deepseek-v4.1-flash-eco",
+  "opencode/relay/deepseek-v4.1-flash",
+  null
+ ],
+ "sources": [
+  null,
+  "codex/gpt-6.1-sol",
+  "codex/gpt-6.2-sol",
+  "agy/gemini-4-neon-high",
+  "claude/claude-opus-5-5",
+  "opencode/relay/deepseek-v4.1-flash-eco",
+  "opencode/relay/deepseek-v4.1-flash",
+  ""
+ ],
+ "rows": [
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": null,
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "high",
+   "target": null,
+   "explicit": "",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.1-sol",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "codex/gpt-6.2-sol",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": null,
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "agy/gemini-4-neon-high",
+   "explicit": "",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": null,
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "claude/claude-opus-5-5",
+   "explicit": "",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash-eco",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": null,
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": null,
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": "opencode/relay/deepseek-v4.1-flash",
+   "explicit": "",
+   "quota": "",
+   "authorized": true
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": null,
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.1-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "codex/gpt-6.2-sol",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "agy/gemini-4-neon-high",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "claude/claude-opus-5-5",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash-eco",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "opencode/relay/deepseek-v4.1-flash",
+   "quota": "",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": null,
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": "codex/gpt-6.1-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": "codex/gpt-6.2-sol",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": "agy/gemini-4-neon-high",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": "claude/claude-opus-5-5",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash-eco",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": "opencode/relay/deepseek-v4.1-flash",
+   "authorized": false
+  },
+  {
+   "risk": "structural",
+   "target": null,
+   "explicit": "",
+   "quota": "",
+   "authorized": false
+  }
+ ]
+}

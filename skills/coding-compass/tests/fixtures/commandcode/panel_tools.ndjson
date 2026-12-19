@@ -1,0 +1,7 @@
+{"type": "event", "event": {"type": "turn_start", "turnNumber": 1}}
+{"type": "event", "event": {"type": "tool_queued", "toolCallId": "call_effeefa1ba204e29ab392db5", "toolName": "read_file", "input": {"file_path": "example.py"}}}
+{"type": "event", "event": {"type": "tool_running", "toolCallId": "call_effeefa1ba204e29ab392db5", "toolName": "read_file", "description": null}}
+{"type": "event", "event": {"type": "tool_completed", "toolCallId": "call_effeefa1ba204e29ab392db5", "toolName": "read_file", "result": [{"type": "text", "text": "pass\n"}], "deferred": false}}
+{"type": "event", "event": {"type": "tool_queued", "toolCallId": "call_5f2ac2d8a5a54ec4960844ea", "toolName": "shell_command", "input": {"command": "python check.py"}}}
+{"type": "event", "event": {"type": "tool_running", "toolCallId": "call_5f2ac2d8a5a54ec4960844ea", "toolName": "shell_command", "description": null}}
+{"type": "event", "event": {"type": "tool_completed", "toolCallId": "call_5f2ac2d8a5a54ec4960844ea", "toolName": "shell_command", "result": [{"type": "text", "text": "pass\n"}], "deferred": false}}

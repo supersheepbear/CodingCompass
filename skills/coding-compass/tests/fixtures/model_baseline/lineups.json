@@ -1,0 +1,24 @@
+{
+  "risk_tiers": {
+    "high": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ],
+    "medium": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ],
+    "low": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214"
+    ],
+    "structural": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ]
+  },
+  "formal_reviewer_fixed": true
+}

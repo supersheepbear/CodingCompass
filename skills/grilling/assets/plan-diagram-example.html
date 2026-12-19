@@ -1,0 +1,83 @@
+<title>Suspension handling plan diagrams</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Single-column reading: overview, flow diagram, architecture diagram, legend */
+:root{--bg:#f6f7f9;--fg:#1d2430;--muted:#5b6575;--line:#d5dae2;--card:#ffffff;--accent:#2f6fdb;--warn:#b26b00;
+--font:"Inter","PingFang SC","Noto Sans SC",system-ui,sans-serif;--head:"Space Grotesk","Inter","PingFang SC",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171d;--fg:#e4e8ee;--muted:#9aa4b2;--line:#2c333d;--card:#1b2028;--accent:#7aa7ff;--warn:#f0b25a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13171d;--fg:#e4e8ee;--muted:#9aa4b2;--line:#2c333d;--card:#1b2028;--accent:#7aa7ff;--warn:#f0b25a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.65;font-size:15px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+main{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--head);text-wrap:balance;margin:0}
+h1{font-size:1.6rem}h2{font-size:1.2rem}
+p{margin:0;max-width:65ch}.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:12px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.solid,.dash{display:inline-block;width:38px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle}
+.dash{border-style:dashed;border-color:var(--warn)}
+.tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<main>
+<header style="display:flex;flex-direction:column;gap:8px">
+<span class="tag">Example · discussion round 3</span>
+<h1>Adding suspension handling to the backtest</h1>
+<p class="muted">Background: when a stock is suspended there is no trade price for those days, but the backtest still trades at the old price and looks too optimistic. This plan makes the backtest recognize suspension days and skip trading them. The two diagrams below show one thing each: the order in which events happen, and which parts exist and who passes data to whom.</p>
+</header>
+
+<section>
+<h2>Flow diagram: what the backtest does on each trading day</h2>
+<p class="muted">Solid boxes are settled. Dashed boxes are still under discussion and contain the recommended option and this round's question number.</p>
+<div class="fig"><pre class="mermaid">
+flowchart TD
+  A["Load the day's daily bars after close<br/>open, high, low, close, and volume per stock<br/>known only after close, no look-ahead"] --> B{"Is today a trading day?<br/>check the exchange calendar"}
+  B -- "No, e.g. a holiday" --> Z["Skip this day<br/>do nothing"]
+  B -- "Yes" --> C{"Is this stock's volume zero today?"}
+  C -- "No" --> N["Normal flow<br/>strategy places orders and fills as usual"]
+  C -- "Yes: treat as suspended<br/>D01 settled: both calendar and zero volume must hold" --> D["No fills on suspension days<br/>skip that stock's buy and sell orders"]
+  D --> E["Keep existing positions unchanged<br/>value at the last close before suspension<br/>D02 settled: net value stays flat while suspended"]
+  E --> F{"How many consecutive suspension days?"}
+  F -- "Within the limit" --> G["Check again next day"]
+  F -- "Above the limit" --> H["D03 open, this round's Q1<br/>Proposed: write off to zero after 20 trading days<br/>Reason: dead stocks would otherwise stay at the old price and flatter the backtest"]
+  G --> I["What price fills on the first day after resumption?<br/>D04 not reached yet: ask after D03 is settled"]
+  class H,I pending
+  classDef pending stroke-dasharray:6 4,stroke-width:2px
+</pre></div>
+</section>
+
+<section>
+<h2>Architecture diagram: what the parts are</h2>
+<p class="muted">Each box lists what it is responsible for, what it receives, and what it hands off. Boxes marked "new" are written this time; the rest already exist and change little or not at all.</p>
+<div class="fig"><pre class="mermaid">
+flowchart TD
+  subgraph Data layer
+    D1["Local daily-bar store<br/>Role: keep daily prices and volume<br/>read-only, unchanged"]
+    D2["Exchange calendar<br/>Role: tell us which days are open<br/>existing, unchanged"]
+  end
+  S["Suspension detector (new)<br/>Gets: today's daily bars + calendar<br/>Hands off: list of stocks suspended today<br/>rule in D01"]
+  O["Order execution (small change)<br/>Gets: strategy orders + suspension list<br/>Does: no fills today for listed stocks"]
+  P["Account ledger (small change)<br/>Gets: fill results<br/>Does: value suspended stocks at last close (D02)<br/>long suspensions still open (D03)"]
+  T["Switch (new)<br/>off means results match today exactly<br/>one-step rollback if something goes wrong"]
+  D1 --> S
+  D2 --> S
+  S --> O
+  O --> P
+  T -.controls.-> S
+  class P pending
+  classDef pending stroke-dasharray:6 4,stroke-width:2px
+</pre></div>
+</section>
+
+<section>
+<h2>How to read these diagrams</h2>
+<div class="legend">
+<span class="solid"></span><span>Solid box: settled</span>
+<span class="dash"></span><span>Dashed box: under discussion or partly unsettled</span>
+<span><b>D01</b></span><span>Decision number; stays fixed and is used in chat and issues</span>
+<span><b>Q1</b></span><span>Question number for this round; renumbered each round</span>
+</div>
+<p class="muted">Update the diagrams whenever a decision is settled; the link stays the same. The final GitHub issue uses the same two diagrams, which GitHub renders directly.</p>
+</section>
+</main>

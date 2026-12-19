@@ -1,0 +1,88 @@
+Executing: batch 1 只读审查 | In scope: #63–#68 差异与验收 | Out of scope: 修改、提交、推送、嵌套运行 | Validation: smallest | Authority: 只读
+
+## Receipt
+
+- **Conclusion: completed**
+- 审查基线：`main=50b23f2` → `compass/v6-b1=ad91a54`；HEAD 与审查分支一致，结束时分支未移动，工作树干净。
+- GitHub 请求因代理连接被拒绝而失败；使用本地 `issues.py` 中的发布内容核对要求，未核实远端最新正文和评论。
+
+### Findings
+
+以下按严重程度排列；F1–F9 经代码路径核对，F10–F11 另有无文件写入的复现检查。
+
+1. **blocker — 恢复运行的 run 不计入并发。**  
+   [concurrency.py:27](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/concurrency.py:27) 只要顶层 `result.json` 存在就跳过。`resume` 启动下一轮时保留上一轮结果，因此已恢复、状态为 RUNNING 的 run 仍被排除；继续 spawn 可突破配置中的总并发上限。
+
+2. **blocker — Codex/Pi 的检查与占位没有互斥。**  
+   [spawn.py:101](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/spawn.py:101) 先计数，到第 120 行才创建目录；这两类后端没有账户锁。已有 1 个运行、上限为 2 时，两个同时到达的 spawn 都能读到 1 并启动，实际变成 3。
+
+3. **should-fix — 第 12 个 agy run 会把自己算进去并被拒绝。**  
+   [accounts.py:224](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/accounts.py:224) 在账户预检中再次计数，而 spawn 已写入自己的初始 `run.json`。已有 11 个运行时，外层检查通过，内层读到 12 后拒绝；正常账户预检路径实际只能达到 11 个。
+
+4. **should-fix — 启动前失败留下的目录会永久占用并发名额。**  
+   [concurrency.py:36](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/concurrency.py:36) 将缺少状态的初始记录默认视为 RUNNING。若写完记录后账户预检失败，目录没有结果、turn 或 PID；中断检查也无法将其淘汰。反复失败可在没有运行进程时耗尽全部名额。
+
+5. **should-fix — 旧缓存中的空父项阻止重新查找 spec。**  
+   [tickets.py:189](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/run_history/tickets.py:189) 对缓存命中直接返回，包括 `specs["N"]=null`。旧缓存有该项、票据正文后来已有 `Parent #62` 时，仍返回 `None`，不查询正文；此前实现对空项会继续查询。同步取得非空 parent 时，也不会覆盖已存在的空 specs 项。
+
+6. **should-fix — 升级失败可能被报告为预检成功。**  
+   [round_preflight.py:96](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/round_preflight.py:96) 忽略三个升级命令的返回码和输出。升级退出非零、旧版本仍能通过 smoke 时，命令最终返回 0，失败没有出现在报告中。账户刷新、选择失败也不参与最终返回值。
+
+7. **should-fix — 无会话标识时，新工单可能挂到其他会话的 spec。**  
+   [ticket_rule.py:35](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/ticket_rule.py:35) 仅在提供会话 ID 时过滤记录。未设置两个 Claude 会话变量、也未提供 `--spec` 时，会扫描整个 runs 目录，采用其他会话最近的 spec，并向其仓库创建工单。
+
+8. **should-fix — 被拒绝的 spawn 仍可能创建远端工单。**  
+   [spawn.py:73](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/spawn.py:73) 在检查模型、保留名称和并发之前执行工单创建。例如有效的 `--new-ticket/--spec` 配合无效 `--agent`，会先创建工单，再退出 2；重试会继续产生未启动任何 worker 的工单。
+
+9. **should-fix — 删除 Run Tree 后仍调用其函数。**  
+   [graph_tab.js:81](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/run_history_web/graph_tab.js:81) 在 channel 分支发现已删除的 tree 容器不存在时，仍调用 `renderRunTree`。图数据请求期间切回 channel，随后响应触发渲染，即可进入该路径。隔离脚本检查确认：`ReferenceError: renderRunTree is not defined`。
+
+10. **should-fix — 摘要尾部截取会丢失失败原因。**  
+    [output.py:84](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/output.py:84) 只保留最后 15 个非空行。错误后跟 20 行清理输出时，摘要只剩清理内容；复现确认原始失败信息消失。run 格式化也将 error 放在 response 前，存在相同问题；失败状态仍保留，但原因被隐藏。
+
+11. **should-fix — 默认输出没有约 2 KB 的长度约束。**  
+    [output.py:84](/C:/Users/user/.agent-specs/compass-v6/wt/v6-review-codex/skills/coding-compass/scripts/agy_task/output.py:84) 限制行数，没有限制字节数。单行 `FAIL: ` 加 3,000 个字符，默认摘要实测为 **3,006 字节**；长断言、长工具回复仍会大量占用上下文。
+
+### Standards
+
+运行态契约测试不足：`test_concurrency.py:47` 手写 run 记录，未通过真实启动路径检查恢复运行、启动前失败和并发占位状态，因此未覆盖 F1–F4。此项与上述发现重叠，不另计发现。其余不追加仅凭风格偏好的坏味道结论。
+
+### Spec
+
+以下依据本地发布内容；“未证实”不代表已有功能必然失败。
+
+| Ticket | 验收结论与证据 |
+|---|---|
+| #63 | **acceptance not met（证据未齐）**：四个脚本已删除，共移除 506 行；产品代码中相关名称检索为零。真实 run 非使用证据及全套测试未核实。 |
+| #64 | **acceptance not met**：页面只保留三个标签，但仍有删除函数调用，见 F9；未做浏览器检查。 |
+| #65 | **acceptance not met**：共享缓存和 lookup 已实现，history 已委托给 status；旧空缓存项存在 F5 回归。 |
+| #66 | **acceptance not met**：默认摘要和 verbose 路径已实现，但 F10–F11 未满足失败信息保留和输出长度要求。 |
+| #67 | **acceptance not met**：配置验证 11 项通过；并发与失败处理存在 F1–F4、F6。 |
+| #68 | **acceptance not met**：拒绝规则和三个豁免组已有实现；新工单路径存在 F7–F8，相关集成测试未能执行断言。 |
+
+### Criteria
+
+- [x] 每条发现包含文件、行号、严重程度及具体输入／状态 → 错误结果。
+- [x] 共 11 条发现，最严重者在前；其中 2 条 blocker。
+- [x] #63–#68 各有验收结论及证据。
+
+### Handover
+
+- **Changed files:** 无仓库文件修改；回执未落盘。
+- **Commit:** 未提交，遵照只读及禁止 commit 的要求；审查 HEAD 为 `ad91a54`。
+- **Validation run:**
+  - `python -B -m unittest skills/coding-compass/tests/test_agent_config.py`：11 项通过。
+  - 无文件写入的 stdlib unittest 检查：3 项通过，确认 F9–F11。
+  - `test_concurrency.py`、`test_ticket_requirement.py`、`test_ticket_cache.py`、`test_ticket_cache_sync.py`、`test_round_preflight.py`：共 32 项在创建临时 `runs` 目录时遇到 `WinError 5`，未执行断言；已停止重试。
+  - 全套测试 **0 次**；快速集 **0 次**；浏览器检查 **0 次**。
+- **Not verified:** 远端正文及评论、运行计数的进程级复现、完整验收测试和浏览器行为。
+- **Risks/left:** 需修复以上问题，并在可写临时目录的环境补验。指定回执路径位于允许写入的工作树之外，当前权限策略禁止扩权，因此未写入 `C:\Users\user\.agent-specs\compass-v6\receipts\v6-review-codex.md`。
+- **Decision needed:** 无需扩大本次权限；请 supervisor 收集发现后安排修复和补验。
+
+## Summary for humans
+
+Asked: 检查第一批六张工单，只报告问题。  
+Why: 这批改动较大，合并前需要独立检查。  
+Did: 阅读代码和本地要求，运行配置测试，并复现三个问题。  
+Result: 找到 11 个问题，其中两个会让同时运行数量超过上限；没有修改或提交代码。  
+Left: 修复后补测；远端内容、部分测试和回执保存受当前环境限制。

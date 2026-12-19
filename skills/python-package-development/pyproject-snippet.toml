@@ -1,0 +1,56 @@
+# Merge into pyproject.toml. Ruff reads the Python floor from requires-python; pyright uses the uv venv.
+
+[dependency-groups]
+dev = ["pytest", "ruff", "pyright"]
+
+[tool.ruff]
+line-length = 99
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "I", "B", "UP", "SIM", "C90", "ANN", "PERF", "NPY", "G",
+    "D", "TID", "T20", "LOG", "PGH", "PLW0603",
+]
+ignore = ["ANN401"]  # Any only at real dynamic boundaries (parsed JSON)
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.cast".msg = "needs the user's OK"
+"typing.TypeVar".msg = "needs the user's OK"
+"typing.Generic".msg = "needs the user's OK"
+"typing.overload".msg = "needs the user's OK"
+"importlib.import_module".msg = "needs the user's OK"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN", "D"]
+"benchmarks/**" = ["ANN", "D", "T20"]
+"apps/**" = ["D", "T20"]
+"**/cli.py" = ["T20"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+reportPrivateUsage = "error"
+
+[tool.python-package-development]
+package = "mypkg"  # import package under src/
+# Optional file-length hard limit (no built-in block; warns above 350 if unset):
+# max_file_lines = 350
+# Optional advisory test/source ratio threshold (warns only, never blocks; no default), e.g. 1.3:
+# max_test_ratio = 1.3
+# Optional folder-depth limit (no default):
+# max_depth = 2
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --tb=short --strict-markers -m 'not file_io'"
+markers = ["file_io: reads or writes real files; run with -m file_io"]

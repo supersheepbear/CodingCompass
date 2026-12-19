@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "kind": "local_compat_baseline",
+  "baseline_sha": "70f204af05fd1034d7817f7c3c92367c39560aa8",
+  "baseline_requested": "70f204a",
+  "tool_command": "采集工具见提交 3e38ce1（原命令 --baseline 70f204a --source-board <SOURCE_BOARD>）",
+  "real_install_audited": false,
+  "unverified_real_install": [
+    "actual ~/.claude hooks and settings on this machine",
+    "actual private codex profiles and six agy account bindings",
+    "actual ntfy topic value and whether a topic file exists",
+    "actual board data, rows, url and repository mapping",
+    "actual frozen paths, supervisor code roots, runs and ops directories",
+    "Windows installation on a real Windows host",
+    "whether the deployed hook/board version is exactly the baseline SHA",
+    "local.json migration: absent in baseline; added by cards 02/03, not faked here"
+  ],
+  "source_files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "f322923bcd5019350b3a0ffc557a5be198955b7333635d09d2a32f7d551fcace",
+      "lines": 55
+    },
+    {
+      "path": "user_hooks/guard.py",
+      "sha256": "9d870e247e49828acd9c2ce8d031c87227c2ee2878e5b413e8f8f0597778358b",
+      "lines": 228
+    },
+    {
+      "path": "user_hooks/after.py",
+      "sha256": "43c3dc0f1cb6e1405c2a22eaa7198589f377e2ca97234f55c6b86ae013141842",
+      "lines": 335
+    },
+    {
+      "path": "user_hooks/permission.py",
+      "sha256": "da6b7c3ab014814c80fc0bdc5fce37b3cacba4bbbcec4bb71a37418c82682dc1",
+      "lines": 50
+    },
+    {
+      "path": "user_hooks/reread.py",
+      "sha256": "f3fc7d8dddeef8b8acf4e4f4ec868a157c68d38ef80afb76d90489ab5f0d6d14",
+      "lines": 199
+    },
+    {
+      "path": "user_hooks/write_checks.py",
+      "sha256": "fa117866b82d5291c973a48b13d2c13a09fdd8931aaca12ae2a6b61a66be3f16",
+      "lines": 188
+    },
+    {
+      "path": "user_hooks/install.py",
+      "sha256": "f626ebdb9f8ddbe69c6ef069b62d11eb958b087b6532504073ef2a81bf6b891b",
+      "lines": 291
+    },
+    {
+      "path": "user_hooks/compass-stop-guard",
+      "sha256": "ed6d789a4f3aaaee1f7de0776698c544a837df6c98a96466de5f23a7a823b0a0",
+      "lines": 42
+    },
+    {
+      "path": "user_hooks/compass-watch-all",
+      "sha256": "55d9190b244a319cc642733f77c36b44107804ff6f1bcdf38ea07fff352ca98f",
+      "lines": 364
+    },
+    {
+      "path": "scripts/platform_ops.py",
+      "sha256": "229be87a0d71e4fd8012ec7851d8f5d3890853807d147dffb088a863e9f6513e",
+      "lines": 273
+    },
+    {
+      "path": "scripts/platform_process.py",
+      "sha256": "a29022774d224ab8927a901ed8cbb2e285dde685b88e9b620d3237e6f1f0502b",
+      "lines": 327
+    },
+    {
+      "path": "scripts/notify.py",
+      "sha256": "f5f5d04e5d7d4305ad8886d2f8ae1079ba37ed123c11728c40e71045adea80da",
+      "lines": 170
+    },
+    {
+      "path": "scripts/agy_task/agent_config.py",
+      "sha256": "9df8c403ca746a4634016add890b3cf3e6fc03a0c823e8a500cbeafde4f5e6a0",
+      "lines": 773
+    },
+    {
+      "path": "scripts/agy_task/concurrency.py",
+      "sha256": "138290aab62392ba6b2544aa2bfde00fdf23b8e1069fb1cad1cf5ecba8567fc3",
+      "lines": 272
+    },
+    {
+      "path": "scripts/agy_task/accounts.py",
+      "sha256": "9ac1d4162f696086c38f432975c1777af526ecc392e485767d4297e4e69426c7",
+      "lines": 522
+    },
+    {
+      "path": "scripts/agy_task/account_pin.py",
+      "sha256": "10d6fe39ad367661e99d9f778b45fd55b6285309b700b1cdd39547ed16a181d0",
+      "lines": 411
+    },
+    {
+      "path": "scripts/agy_task/backends/codex.py",
+      "sha256": "09b96566043d5f65b7b22eff9f4b42faac0aed9844738008ef20250b7204f0ee",
+      "lines": 215
+    },
+    {
+      "path": "scripts/agy_task/heavy_job_linux_host.py",
+      "sha256": "e9cd0d9e0976eca86ad5680e198e6013aa98938ff1b97d1deb78944c141dc7c0",
+      "lines": 287
+    },
+    {
+      "path": "agents/agents.json",
+      "sha256": "d51cc34df3b31890627cb5e519dce4c8515a023239df2d510b8cfd306b93ae65",
+      "lines": 994
+    },
+    {
+      "path": "agents/account_tiers.json",
+      "sha256": "7ce5612e5b45a6ce957bad1205c374c21c0016f3cc8528b04bb2545866dcd548",
+      "lines": 16
+    }
+  ],
+  "external_board": {
+    "source": "<SOURCE_BOARD>",
+    "sha256": "e1da02493d3f2251aab1c9d57f34b63465e01cfb4a9d0d84215c227caefd1c01",
+    "lines": 447,
+    "index_sha256": "b03487f4e152dc6c73a09881ce13ee7cf65ccd9e61d6f5960e7e607d0fdb867d",
+    "index_lines": 1033
+  },
+  "case_ids": {
+    "hooks": [
+      "guard_read_frozen_data_allowed",
+      "guard_write_frozen_denied",
+      "guard_edit_frozen_denied",
+      "guard_multiedit_frozen_denied",
+      "guard_notebookedit_frozen_denied",
+      "guard_write_adjacent_nonfrozen_allowed",
+      "guard_bash_read_frozen_allowed",
+      "guard_bash_write_frozen_denied",
+      "guard_bash_delete_frozen_denied",
+      "guard_powershell_write_frozen_denied",
+      "guard_g7_source_reminder",
+      "guard_no_config_frozen_write_denied",
+      "guard_frozen_write_from_other_repo_denied",
+      "guard_bad_event_json",
+      "guard_publish_reminder_once",
+      "guard_dangerous_git_denied",
+      "after_compact_plan_reminder",
+      "after_large_context_stamp",
+      "after_bad_event_json",
+      "permission_absent_denied",
+      "permission_present_allowed",
+      "reread_compact_full_skill_and_refs",
+      "reread_startup_short",
+      "reread_alert_truncation_ten",
+      "reread_corrupt_alert_state_skipped",
+      "reread_bad_event_json"
+    ],
+    "watch_all": [
+      "watch_unread_latest_turn",
+      "watch_queued_still_active",
+      "watch_session_isolation",
+      "watch_ops_alert_daily",
+      "watch_ops_alert_escalates_once",
+      "watch_ops_alert_downgrade_quiet",
+      "watch_corrupt_ops_state_skipped"
+    ],
+    "stop_guard": [
+      "stop_guard_blocks_mine_only",
+      "stop_guard_other_session_allowed",
+      "stop_guard_unread_mine_blocks",
+      "stop_guard_unread_read_allowed",
+      "stop_guard_unread_dismissed_allowed",
+      "stop_guard_unread_other_session_allowed",
+      "stop_guard_unread_warns_when_active"
+    ],
+    "install": [
+      "empty_home",
+      "second_install_idempotent",
+      "legacy_python_migrated",
+      "hand_edited_registration_kept",
+      "duplicate_registration_collapsed",
+      "windows_skip_shell"
+    ],
+    "board": [
+      "set_pending_without_ticket",
+      "pending_to_active_without_ticket_rejected",
+      "set_merge_preserves_unknown_fields_and_ticket",
+      "note_and_build_aggregate",
+      "sync_closed_open_failure_timeout_duplicate_lock_reread",
+      "page_full_url_priority_and_shorthand"
+    ],
+    "notify": [
+      "ntfy_missing_topic_skips_and_present_topic_uses_fake_sender"
+    ],
+    "host_counters": [
+      "procfs_resident_candidates_measured_not_fixed"
+    ]
+  },
+  "redaction": {
+    "symbols": {
+      "codex_private_profiles": "list length/order only in fixtures; names replaced by fake profiles",
+      "six_model_account_bindings": "six model/account entries replaced by fake-account-N",
+      "premium_account_list": "premium identities replaced by fake-premium-N",
+      "notify_topic_file_path": "path category only; topic content never read",
+      "frozen_paths": "synthetic paths under the baseline source regex roots; no user-specific frozen paths",
+      "source_roots": "synthetic source paths; no real sample working tree",
+      "runs_dir": "HOME-relative default; no real run records",
+      "ops_state_dir": "HOME-relative or COMPASS_OPS_STATE_DIR; synthetic incidents only",
+      "ops_seen_dir": "HOME-relative; synthetic session ids only",
+      "shell_defaults": "source constants only",
+      "same_private_text": "any repeated prose identifiers mapped to the same symbols",
+      "resident_process_names_prefixes": "source constant category only; no machine process sample",
+      "board_paths_and_repo_map": "hardcoded repositories replaced by fake-owner/fake-skuld and fake-owner/fake-sbs",
+      "connections_override_structure": "#399 allowed override structure only; no private instances in baseline",
+      "hooks_state_dir": "hook state path category; no real state records",
+      "hooks_present_file": "home-relative present marker; no real presence state",
+      "frozen_path_list": "list semantics only; no user frozen paths",
+      "supervisor_code_root_list": "source root list category; no real sample working tree",
+      "board_directory": "board root category; no real board data",
+      "board_url": "display URL category; no real intranet address",
+      "prefix_to_repo_mapping": "mapping shape only; repositories redacted to fake repos",
+      "resident_process_names": "process name list category; no machine process sample",
+      "resident_process_prefixes": "process prefix list category; no machine process sample",
+      "supervisor_confirmed": "value must be prepared by the supervisor in the install environment",
+      "home_relative_defaults": "HOME-relative hook state, present, plan and runs defaults; no real records",
+      "synthetic_field_group": "symbolic field group; concrete values stay in the old source or supervisor migration input",
+      "TOPIC": "synthetic ntfy topic value; real topic content is never read or copied"
+    },
+    "rules": [
+      "No account identities, ntfy topic contents, intranet addresses or user frozen absolute paths in fixtures.",
+      "All private values are symbols; synthetic profiles and accounts are explicit fakes.",
+      "Source paths and JSON keys may stay; identity/profile truth may not."
+    ]
+  },
+  "normalization": {
+    "fields": [
+      "absolute temp paths",
+      "backup timestamps",
+      "board updated/closedAt clock",
+      "unread result path",
+      "full SKILL body in reread stdout"
+    ],
+    "rules": {
+      "absolute temp paths": "replaced with <HOME>, <BASELINE>, <WORK>, <BOARD> or <SOURCE_BOARD>",
+      "backup timestamps": "bak-<STAMP>",
+      "board updated/closedAt clock": "normalized to <NOW_ET> while the America/New_York offset fact stays in board.protocol",
+      "unread result path": "temp path replaced; status and run id remain",
+      "full SKILL body in reread stdout": "replaced by <BASELINE_SKILL_MD sha256=...>; header, refs and key rules remain"
+    },
+    "kept": [
+      "allow/deny decisions",
+      "hookEventName",
+      "additionalContext",
+      "stdout/stderr",
+      "exit codes",
+      "row statuses",
+      "tickets",
+      "urls",
+      "written content"
+    ]
+  },
+  "value_sources": [
+    {
+      "domain": "guard.frozen",
+      "source": "user_hooks/guard.py FROZEN/FROZEN_LABEL/FROZEN_SHORT",
+      "consumer": "guard.decide PreToolUse",
+      "priority": "path match denies writes/deletes/moves; reads stay allowed",
+      "value": "<symbol:frozen_paths>"
+    },
+    {
+      "domain": "guard.g7_source_root",
+      "source": "user_hooks/guard.py PROJECT_CODE",
+      "consumer": "guard.decide Write/Edit reminder",
+      "priority": "reminder only, never a deny",
+      "value": "<symbol:source_roots>"
+    },
+    {
+      "domain": "guard.runs_state",
+      "source": "user_hooks/guard.py RUNS/STATE",
+      "consumer": "guard.running_workers/first_publish/mark_published",
+      "priority": "~/.agent-runs and ~/.claude/hooks/state defaults",
+      "value": "<symbol:home_relative_defaults>"
+    },
+    {
+      "domain": "after.plan_state_present",
+      "source": "user_hooks/after.py STATE/PLAN and permission.py PRESENT",
+      "consumer": "A2/A3/A4/A7 stamps, context limit, permission bypass",
+      "priority": "per-session stamp files; present marker only for PermissionRequest",
+      "value": "<symbol:home_relative_defaults>"
+    },
+    {
+      "domain": "reread.alerts",
+      "source": "user_hooks/reread.py DEFAULT_OPS_STATE_DIR/OPS_ALERT_MAX",
+      "consumer": "SessionStart alert injection",
+      "priority": "COMPASS_OPS_STATE_DIR override, else home-relative default; at most 10 rows plus remainder",
+      "value": "<symbol:ops_state_dir>"
+    },
+    {
+      "domain": "shell.runs_priority",
+      "source": "user_hooks/compass-watch-all and compass-stop-guard",
+      "consumer": "watch-all and Stop guard",
+      "priority": "COMPASS_WATCH_RUNS_DIR > AGY_TASK_RUNS_DIR > ~/.agent-runs",
+      "value": "<symbol:runs_dir>"
+    },
+    {
+      "domain": "shell.alert_seen",
+      "source": "user_hooks/compass-watch-all OPS_SEEN_DIR/OPS_TIER_RANK",
+      "consumer": "ops alert escalation",
+      "priority": "per-session seen file; daily < immediate; no repeat on downgrade",
+      "value": "<symbol:ops_seen_dir>"
+    },
+    {
+      "domain": "shell.poll_session",
+      "source": "user_hooks/compass-watch-all defaults",
+      "consumer": "watch loop",
+      "priority": "poll 2.0s, timeout 1800s, --once via COMPASS_WATCH_ONCE, unread age 86400s without session; session id from argv or CLAUDE_CODE_SESSION_ID",
+      "value": "<symbol:shell_defaults>"
+    },
+    {
+      "domain": "notify.topic",
+      "source": "scripts/notify.py NTFY_TOPIC_FILE/PHONE_TITLE",
+      "consumer": "supervisor-only send_phone_notification",
+      "priority": "missing or empty topic skips silently; failures warn without printing the topic; worker events never push",
+      "value": "<symbol:notify_topic_file_path>"
+    },
+    {
+      "domain": "accounts.old_table",
+      "source": "scripts/agy_task/accounts.py ACCOUNT_TIERS",
+      "consumer": "premium_account_keys/select_account",
+      "priority": "baseline account_tiers.json premium_accounts; #399 local override allows agents/connections and profile/account fields only",
+      "value": "<symbol:premium_account_list>"
+    },
+    {
+      "domain": "agents.codex_profiles",
+      "source": "agents/agents.json agents.codex.profiles",
+      "consumer": "get_agent_limits/check_spawn_concurrency/RelayReservation.pick",
+      "priority": "config profiles, while env or old failover can override when config_path is None",
+      "value": "<symbol:codex_private_profiles>"
+    },
+    {
+      "domain": "agents.agy_account_bindings",
+      "source": "agents/agents.json six agy model account fields",
+      "consumer": "account_pin.model_account/select_account",
+      "priority": "model binding wins, then tier pool",
+      "value": "<symbol:six_model_account_bindings>"
+    },
+    {
+      "domain": "agents.same_value_text",
+      "source": "agents/agents.json channel/role text and account_tiers.json note",
+      "consumer": "documentation only",
+      "priority": "same private identifiers repeated in prose; 02/03 redact with the same symbols",
+      "value": "<symbol:same_private_text>"
+    },
+    {
+      "domain": "host.resident_candidates",
+      "source": "scripts/agy_task/heavy_job_linux_host.py LinuxCounters.__call__",
+      "consumer": "resident CPU candidate selection",
+      "priority": "name/prefix candidates only; CPU discount remains measured, not fixed",
+      "value": "<symbol:resident_process_names_prefixes>"
+    },
+    {
+      "domain": "board.paths_time_links",
+      "source": "external board.py BASE_DIR/DATA_DIR/BOARD_TZ and index.html ticketInfo/prInfo",
+      "consumer": "set/note/build/sync and page links",
+      "priority": "script-relative data dirs; America/New_York updated; full URL before shorthand; hardcoded owner/repo constants",
+      "value": "<symbol:board_paths_and_repo_map>"
+    }
+  ]
+}

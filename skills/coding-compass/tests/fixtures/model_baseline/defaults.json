@@ -1,0 +1,28 @@
+{
+  "tools": {
+    "codex": {
+      "target": "codex/gpt-6.2-sol",
+      "effort": "high"
+    },
+    "agy": {
+      "target": "agy/gemini-4-hydrogen-high",
+      "effort": "high"
+    },
+    "claude": {
+      "target": "claude/claude-opus-5-5",
+      "effort": "high"
+    },
+    "pi": {
+      "target": "pi/grok-relay/grok-4.7",
+      "effort": "medium"
+    },
+    "opencode": {
+      "target": "opencode/relay/deepseek-v4.1-flash-1214",
+      "effort": "high"
+    },
+    "commandcode": {
+      "target": "commandcode/deepseek/deepseek-v4.1-flash",
+      "effort": "high"
+    }
+  }
+}

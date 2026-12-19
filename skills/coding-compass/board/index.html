@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Progress Board</title>
+<style>
+:root{
+  color-scheme:light;
+  box-sizing:border-box;
+  --bg:#f4f5f0;--panel:#fffefa;--subpanel:#f1f4ee;--fg:#152823;--muted:#53665e;--line:#d8e0d8;
+  --accent:#13584a;--accent-fg:#ffffff;--hover:#eef3ed;
+  --ok:#1b7347;--okbg:#e3f0e8;--okbd:#b8e1ca;
+  --run:#13584a;--runbg:#e3f0e8;--runbd:#bfe0d3;
+  --wait:#7c4a0c;--waitbg:#fbf0d5;--waitbd:#dbc189;--waitaccent:#d97706;
+  --bad:#942f33;--badbg:#fcebea;--badbd:#dca3a2;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:13.5px;
+  line-height:1.55;overflow-x:clip;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+a{color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:.17em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:8px clamp(10px,4vw,34px) 28px}
+.wrap>*{min-width:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;padding-block:10px 4px}
+.title-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(19px,3vw,26px);letter-spacing:-.03em;line-height:1.2}
+.meta-time{font-size:12px;color:var(--muted);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.top-actions{display:flex;align-items:center;gap:6px}
+.btn-ghost{appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:4px 10px;font-size:12px;min-height:32px}
+.btn-ghost:hover{color:var(--fg);background:var(--panel)}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-block:4px 10px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.filter-btn{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px}
+.filter-btn:hover{border-color:var(--accent);color:var(--fg)}
+.filter-btn .f-cnt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--subpanel);color:var(--muted)}
+.filter-btn.is-active{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+.filter-btn.is-active .f-cnt{background:rgba(255,255,255,.22);color:var(--accent-fg)}
+.filter-btn.is-ask-btn:not(.is-active).has-items{background:var(--waitbg);border-color:var(--waitbd);color:var(--wait)}
+.overview{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;font-size:12.5px;color:var(--muted)}
+.ov-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:12px;font-weight:500}
+.ov-chip:hover{border-color:var(--accent)}
+.ov-chip.ov-wait.has-items{background:var(--waitbg);border-color:var(--waitbd);color:var(--wait);font-weight:600}
+.ov-chip.ov-doing.has-items{background:var(--runbg);border-color:var(--runbd);color:var(--run)}
+.ov-chip.ov-stall{background:var(--badbg);border-color:var(--badbd);color:var(--bad);font-weight:600}
+.ov-chip .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;padding:7px 11px;font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+
+.attention{
+  margin-block:4px 14px;padding:clamp(10px,2vw,16px);border:1px solid var(--waitbd);border-left:4px solid var(--waitaccent);
+  border-radius:12px;background:var(--waitbg);
+}
+.attention[hidden]{display:none}
+.attention h2{margin:0 0 10px;font-size:15px;color:var(--wait);letter-spacing:-.01em}
+.attention-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.card.wait{border-color:var(--waitbd);background:var(--panel)}
+.card.block{border-color:var(--badbd)}
+.attention .card{background:var(--panel)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-block:0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tab-btn{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel);color:var(--muted);font-weight:600;font-size:13px}
+.tab-btn:hover{color:var(--fg);background:var(--hover)}
+.tab-btn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.tab-btn .tab-cnt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:11.5px;padding:0 6px;border-radius:999px;background:var(--subpanel);color:var(--muted)}
+.tab-btn[aria-selected="true"] .tab-cnt{background:rgba(255,255,255,.22);color:var(--accent-fg)}
+
+.project{min-width:0}
+.milestone{margin-block-start:16px;min-width:0}
+.milestone h3{display:flex;align-items:center;gap:10px;margin:0 0 9px;color:var(--muted);font-size:.875rem;font-weight:700}
+.milestone h3::after{content:"";flex:1;border-block-start:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.card{min-width:0;display:grid;align-content:start;gap:10px;padding:clamp(12px,2vw,18px);border:1px solid var(--line);border-radius:14px;background:var(--panel);scroll-margin-block:12px}
+.card:target{outline:2px solid var(--wait);outline-offset:2px}
+.card-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;color:var(--muted);font-size:.8125rem}
+.card-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 8px}
+.ticket{font-weight:750;text-decoration:none}
+a.ticket:hover{text-decoration:underline}
+.pill{display:inline-block;padding:1px 7px;border-radius:7px;color:var(--run);background:var(--runbg);font-weight:700;white-space:nowrap}
+.wait .pill{color:var(--wait);background:var(--waitbg)}
+.standby .pill{color:var(--wait);background:var(--waitbg)}
+.block .pill,.card.block .pill{color:var(--bad);background:var(--badbg)}
+.project-tag{font-weight:600;color:var(--accent)}
+.milestone-chip{font-weight:600;color:var(--accent);background:var(--subpanel);border-radius:7px;padding:1px 7px}
+.state-detail{margin:0;font-size:.875rem;color:var(--fg);overflow-wrap:anywhere}
+.state-blocker{margin:0;font-size:.8125rem;color:var(--bad);font-weight:600;overflow-wrap:anywhere}
+.standby .state-detail,.wait .state-detail{color:var(--wait);font-weight:600}
+.session{margin:0;font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere}
+.card-more{border-top:1px solid var(--line);padding-block-start:7px;display:grid;gap:8px}
+.card-more summary{width:fit-content;color:var(--accent);cursor:pointer;font-size:.8125rem}
+.detail-list{margin:0;padding-inline-start:18px;font-size:.8125rem;color:var(--muted);display:grid;gap:3px}
+.card h4{margin:2px 0 0;font-size:clamp(1.03rem,2vw,1.2rem);line-height:1.32;overflow-wrap:anywhere}
+.brief{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;margin:0;font-size:.92rem;line-height:1.5}
+.brief b,.facts dt{color:var(--muted);font-weight:700}
+.brief span{min-width:0;overflow-wrap:anywhere}
+.stage-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.stage-bar .st{border-radius:6px;border-block-start:2px solid var(--line);padding:5px 1px 3px;text-align:center;color:var(--muted);font-size:.75rem;line-height:1.35}
+.stage-bar .st.is-done{color:var(--ok);border-color:var(--okbd)}
+.stage-bar .st.is-now{color:var(--accent);background:var(--runbg);border-color:var(--accent);font-weight:750}
+.stage-bar .st small{display:block;font-size:.68rem}
+.facts{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:5px 8px;margin:0;font-size:.875rem}
+.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.facts .blocker.wait-text,.card.wait .facts .blocker{color:var(--wait);font-weight:600}
+.facts .blocker.has-blocker{color:var(--bad);font-weight:600}
+.details{border-top:1px solid var(--line);padding-block-start:7px}
+details summary{width:fit-content;color:var(--accent);cursor:pointer;font-size:.8125rem}
+.details ol{margin:6px 0 0;padding-inline-start:18px;font-size:.8125rem;color:var(--muted);display:grid;gap:3px}
+.empty-msg{padding:12px 14px;color:var(--muted);font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.legacy-note{margin-bottom:8px;padding:7px 10px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;background:var(--panel);font-size:12.5px}
+.legacy-list{display:grid;gap:6px}
+.legacy-row{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:7px;min-width:0}
+.legacy-row .ttl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){
+  body{font-size:13.5px}
+  .wrap{padding:6px 10px 22px}
+  .filters{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .filter-btn{justify-content:center;min-height:34px;padding:4px 6px;font-size:12px}
+  .overview{display:none}
+  .attention{padding:10px;border-radius:10px}
+  .attention h2{font-size:14px}
+  .tab-btn{padding:5px 10px;font-size:12px}
+  .card{gap:9px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title-row">
+      <h1>Progress Board</h1>
+      <span class="meta-time" id="loadtime">Loading…</span>
+    </div>
+    <div class="top-actions" id="ghLinks"></div>
+  </div>
+  <div class="toolbar">
+    <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+    <div class="overview" id="overview">Loading data…</div>
+  </div>
+  <div class="note" id="note" hidden></div>
+  <section class="attention" id="attention" aria-live="polite" hidden></section>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Switch project"></div>
+  <div id="board"></div>
+</div>
+<script>
+const STORAGE_KEY="compass-board-state-v4";
+const STATUS_RUN="进行中";
+const STATUS_STANDBY="待命";
+const STATUS_WAIT="等你拍板";
+const STATUS_QUEUED="排队";
+const ACTIVE_STATUSES=[STATUS_RUN,STATUS_WAIT,STATUS_QUEUED];
+const FILTERS=[
+  {id:"all",label:"All"},
+  {id:"doing",label:"In progress"},
+  {id:"ask",label:"Awaiting decision"}
+];
+const PHASES=["计划","写代码","审查","完整测试","开 PR","合并"];
+const LABELS=["Plan","Write code","Review","Full test","PR","Merge"];
+const STALL_MS=5*60*60*1000;
+const MODEL_NAMES={
+  "gpt-6.2-sol":"GPT-6.2 Sol",
+  "relay/deepseek-v4.1-flash-eco":"DeepSeek V4.1 Flash Eco"
+};
+const ROLE_NAMES={worker:"Worker",reviewer:"Reviewer",pre_reviewer:"Pre-reviewer",architecture_reviewer:"Architecture reviewer",card_writer:"Plan card writer",pr_writer:"PR writer",supervisor:"Supervisor"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const txt=v=>v==null?"":String(v).trim();
+const pad=n=>String(n).padStart(2,"0");
+const safeUrl=u=>{const s=String(u??"").trim();return /^https?:\/\//i.test(s)?s:""};
+
+function fmtTime(iso){
+  if(!iso)return "—";
+  const d=new Date(iso);
+  if(Number.isNaN(d.getTime()))return txt(iso)||"—";
+  return `${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function fmtRelTime(iso,nowMs=Date.now()){
+  const ms=Date.parse(iso);
+  if(Number.isNaN(ms))return "Update time not recorded";
+  const diffMs=nowMs-ms;
+  if(diffMs<0)return "just now";
+  const diffSec=Math.floor(diffMs/1000);
+  if(diffSec<60)return "just now";
+  if(diffSec<3600)return `${Math.floor(diffSec/60)} min ago`;
+  if(diffSec<86400)return `${Math.floor(diffSec/3600)} hours ago`;
+  if(diffSec<30*86400)return `${Math.floor(diffSec/86400)} days ago`;
+  return `${Math.floor(diffSec/(30*86400))} months ago`;
+}
+function fmtDur(ms){
+  const mins=Math.floor(Math.max(0,ms)/60000);
+  if(mins<60)return `${mins} min`;
+  if(mins<1440){const h=Math.floor(mins/60),m=mins%60;return m?`${h} hr ${m} min`:`${h} hr`}
+  const days=Math.floor(mins/1440),h=Math.floor((mins%1440)/60);
+  return h?`${days} days ${h} hr`:`${days} days`;
+}
+function prInfo(d){
+  const raw=txt(d.pr);
+  const direct=safeUrl(d.pr_url);
+  if(direct){
+    const m=direct.match(/\/pull\/(\d+)/);
+    return {href:direct,label:m?`PR #${m[1]}`:"View PR"};
+  }
+  return raw?{href:"",label:raw}:null;
+}
+function ticketInfo(d){
+  const label=txt(d.issue_label)||txt(d.ticket)||txt(d.issue);
+  const directUrl=safeUrl(d.url);
+  if(directUrl){
+    const mIss=directUrl.match(/\/issues\/(\d+)/);
+    const mPr=directUrl.match(/\/pull\/(\d+)/);
+    const derived=label||(mIss?`#${mIss[1]}`:(mPr?`PR #${mPr[1]}`:directUrl));
+    return {label:derived,href:directUrl};
+  }
+  return {label:label||"—",href:""};
+}
+function displayTitle(d,fallback){
+  const rawTitle=txt(d.title);
+  if(rawTitle)return rawTitle;
+  const directUrl=safeUrl(d.url);
+  const m=directUrl.match(/github\.com\/[^/]+\/([^/]+)\/(?:issues|pull)\/(\d+)/);
+  if(m)return `${m[1]} #${m[2]}`;
+  const label=txt(fallback);
+  return label&&label!=="—"?(label.startsWith("#")?`Ticket ${label}`:label):"—";
+}
+function summaryText(d){
+  return txt(d.summary)||txt(d.issue_summary)||"Summary pending";
+}
+function liveStatus(d){
+  return txt(d.live_status)||txt(d.status)||"—";
+}
+function waitingReason(d){
+  const reason=txt(d.waiting_reason);
+  if(reason)return reason;
+  if(liveStatus(d)===STATUS_WAIT)return txt(d.blocker)||"Awaiting decision";
+  return "Waiting for supervisor to dispatch next step";
+}
+function ownerSessionText(d){
+  const name=txt(d.owner_session_name);
+  if(name)return name;
+  const session=txt(d.owner_session);
+  return session?session.slice(0,8):"";
+}
+function stalledInfo(d,nowMs=Date.now()){
+  const status=liveStatus(d);
+  if(status!==STATUS_RUN&&status!==STATUS_STANDBY)return {stalled:false,text:""};
+  const ref=txt(d.last_activity_at)||txt(d.updated);
+  const ms=Date.parse(ref);
+  if(Number.isNaN(ms))return {stalled:false,text:""};
+  if(nowMs-ms>=STALL_MS)return {stalled:true,text:`${Math.floor((nowMs-ms)/3600000)} hours no activity`};
+  return {stalled:false,text:""};
+}
+function stateText(d,nowMs=Date.now()){
+  const status=liveStatus(d);
+  const detail=status===STATUS_RUN?currentWork(d):(status===STATUS_STANDBY?waitingReason(d):txt(d.blocker)||waitingReason(d));
+  const stalled=stalledInfo(d,nowMs);
+  return `${stalled.stalled?stalled.text+": ":""}${detail}`;
+}
+function stageIndex(d){
+  const src=Array.isArray(d.stage_bar)?d.stage_bar:[];
+  const index=src.findIndex(x=>txt(x.state)==="now");
+  if(index>=0)return index;
+  return PHASES.indexOf(txt(d.stage_key));
+}
+function stageBarHtml(d){
+  const index=stageIndex(d);
+  const current=index<0?-1:(index<=2?index:(index===3?3:4));
+  const round=[1,2].includes(index)&&Number.isInteger(d.round)&&d.round>0?`<small>Round ${d.round}</small>`:"";
+  const parts=LABELS.map((label,i)=>{
+    const state=i<current?"done":(i===current?"now":"todo");
+    const cls=state==="done"?"is-done":(state==="now"?"is-now":"is-todo");
+    const tick=state==="done"?'<span aria-hidden="true">✓</span> ':"";
+    return `<span class="st ${cls}">${tick}${esc(label)}${i===current?round:""}</span>`;
+  });
+  return `<div class="stage-bar">${parts.join("")}</div>`;
+}
+function timelineHtml(d){
+  const items=Array.isArray(d.timeline)?d.timeline:[];
+  if(!items.length)return "";
+  const lis=items.map(x=>`<li>${esc(txt(x.text)||txt(x.stage)||txt(x.status))}</li>`).join("");
+  return `<details class="details"><summary>Timeline (${items.length})</summary><ol>${lis}</ol></details>`;
+}
+function overviewHtml(rows,nowMs=Date.now()){
+  const doing=rows.filter(d=>liveStatus(d)===STATUS_RUN);
+  const standby=rows.filter(d=>liveStatus(d)===STATUS_STANDBY);
+  const wait=rows.filter(d=>liveStatus(d)===STATUS_WAIT);
+  let last="";
+  for(const d of rows){
+    const raw=txt(d.updated);
+    if(raw&&(!last||Date.parse(raw)>=Date.parse(last)))last=raw;
+  }
+  return `<a class="ov-chip ov-doing${doing.length?" has-items":""}" href="#tab-${esc(projectOf(doing[0]||{}))}">In progress <span class="n">${doing.length}</span></a>`
+    +`<span class="ov-chip ov-standby${standby.length?" has-items":""}">Standby <span class="n">${standby.length}</span></span>`
+    +`<a class="ov-chip ov-wait${wait.length?" has-items":""}" href="#attention">Awaiting decision <span class="n">${wait.length}</span></a>`
+    +`<span class="ov-total">Last updated ${esc(fmtTime(last))}</span>`;
+}
+function matchesFilter(d,filter){
+  if(filter==="all")return true;
+  return liveStatus(d)===(filter==="doing"?STATUS_RUN:STATUS_WAIT);
+}
+function parseMilestone(ms){
+  const m=ms.match(/^(\d+(?:\.\d+)*[A-Za-z]?)(.*)$/);
+  if(!m)return null;
+  return {nums:m[1].replace(/[A-Za-z]?$/,"").split(".").map(Number),suffix:m[1].match(/[A-Za-z]$/)?m[1].slice(-1):"",rest:m[2].trim()};
+}
+function compareMilestones(a,b){
+  if(a===b)return 0;
+  if(a==="No milestone")return 1;
+  if(b==="No milestone")return -1;
+  if(a==="未分")return 1;
+  if(b==="未分")return -1;
+  const pa=parseMilestone(a),pb=parseMilestone(b);
+  if(pa&&pb){
+    const len=Math.max(pa.nums.length,pb.nums.length);
+    for(let i=0;i<len;i++){
+      const na=pa.nums[i]??0,nb=pb.nums[i]??0;
+      if(na!==nb)return na-nb;
+    }
+    if(pa.nums.length!==pb.nums.length)return pa.nums.length-pb.nums.length;
+    if(pa.suffix!==pb.suffix)return pa.suffix<pb.suffix?-1:1;
+    if(pa.rest!==pb.rest){
+      if(!pa.rest)return -1;
+      if(!pb.rest)return 1;
+      return pa.rest<pb.rest?-1:1;
+    }
+    return 0;
+  }
+  if(pa)return -1;
+  if(pb)return 1;
+  return a.localeCompare(b,"zh-CN");
+}
+function projectOf(d){
+  return txt(d.project)||"Other project";
+}
+function projectName(project){
+  return project.split("/").at(-1);
+}
+function milestoneOf(d,project){
+  const ms=txt(d.milestone);
+  if(!ms||ms==="未分"||ms===projectName(project))return "No milestone";
+  return ms;
+}
+function groupByMilestone(rows,project){
+  const map=new Map();
+  for(const item of rows){
+    const ms=milestoneOf(item,project);
+    if(!map.has(ms))map.set(ms,[]);
+    map.get(ms).push(item);
+  }
+  return Array.from(map.entries()).sort((a,b)=>compareMilestones(a[0],b[0]));
+}
+function githubRepo(rows){
+  for(const d of rows){
+    const url=safeUrl(d.url)||safeUrl(d.pr_url);
+    const m=url.match(/github\.com\/([^/]+)\/([^/]+)\//);
+    if(m)return `${m[1]}/${m[2]}`;
+  }
+  return "";
+}
+function githubLinksHtml(repo,nowMs=Date.now()){
+  if(!repo)return "";
+  const since=new Date(nowMs-7*86400000).toISOString().slice(0,10);
+  const queue=`https://github.com/${repo}/issues?q=${encodeURIComponent("is:issue is:open label:P0,P1,P2,P3 sort:created-asc")}`;
+  const closed=`https://github.com/${repo}/issues?q=${encodeURIComponent(`is:issue is:closed closed:>=${since}`)}`;
+  return `<a class="btn-ghost" href="${esc(queue)}" target="_blank" rel="noopener">Queue by priority</a>`
+    +`<a class="btn-ghost" href="${esc(closed)}" target="_blank" rel="noopener">Closed in last week</a>`;
+}
+function durText(startedAt,lastAt,status,nowMs){
+  const start=Date.parse(txt(startedAt));
+  if(Number.isNaN(start))return "—";
+  const end=status===STATUS_RUN?nowMs:(Date.parse(txt(lastAt))||nowMs);
+  return fmtDur(Math.max(0,end-start));
+}
+function workerName(worker){
+  const role=ROLE_NAMES[txt(worker.role)]||"Executor";
+  const raw=txt(worker.model);
+  const model=MODEL_NAMES[raw]||raw;
+  return model?`${model} ${role}`:role;
+}
+function currentWork(d){
+  const stageKey=txt(d.stage_key);
+  if(txt(d.status)===STATUS_WAIT)return "Awaiting decision.";
+  const source=Array.isArray(d.running_workers)?d.running_workers:(Array.isArray(d.active_workers)?d.active_workers:[]);
+  const workers=source.filter(w=>w&&typeof w==="object");
+  const pending=d.review_pending===true;
+  if(d.full_suite_state==="running"||d.full_suite_running===true)return "Running full test suite.";
+  const supervisorAction={"完整测试":"is running the full test suite.","开 PR":"is opening a PR.","合并":"is merging changes."}[stageKey];
+  if(!workers.length)return txt(d.blocker)?(txt(d.result)||"Waiting for blocker to be resolved."):(pending?"A review seat has not submitted.":(txt(d.result)||"Current worker unknown."));
+  if(workers.every(w=>txt(w.role)==="supervisor"))return `Supervisor ${supervisorAction||"is handling the ticket."}`;
+  const names=workers.map(workerName);
+  const actionFor=worker=>{
+    const role=txt(worker.role);
+    if(["pre_reviewer","reviewer","architecture_reviewer"].includes(role))return "is reviewing.";
+    if(role==="pr_writer")return "is writing the PR description.";
+    if(role==="card_writer")return "is writing the plan card.";
+    if(["worker","worker_hard","batch",""].includes(role))return "is editing code.";
+    return "is handling the ticket.";
+  };
+  const work=workers.map((worker,i)=>`${names[i]} ${actionFor(worker)}`).join(", ");
+  return pending?`${work}; a review seat has not submitted.`:work;
+}
+function nextStepText(d){
+  return txt(d.next_step)||txt(d.action)||"Next step pending";
+}
+function blockerText(d){
+  const blocker=txt(d.blocker);
+  if(blocker)return blocker;
+  return liveStatus(d)===STATUS_WAIT?"Blocker pending":"None";
+}
+function cardDetails(d){
+  const pr=prInfo(d);
+  const items=[];
+  const link=safeUrl(pr?.href);
+  if(link)items.push(`<li><a href="${esc(link)}" target="_blank" rel="noopener">${esc(pr.label)}</a></li>`);
+  const timeline=Array.isArray(d.timeline)?d.timeline:[];
+  for(const item of timeline)items.push(`<li>${esc(txt(item.text)||txt(item.stage)||txt(item.status))}</li>`);
+  if(!items.length)return "";
+  return `<ol class="detail-list">${items.join("")}</ol>`;
+}
+function renderCard(d,nowMs,showProject=false,expanded=false){
+  const tk=ticketInfo(d);
+  const live=liveStatus(d);
+  const waiting=live===STATUS_WAIT;
+  const blocked=!waiting&&Boolean(txt(d.blocker));
+  const variant=waiting?"wait":(live===STATUS_STANDBY?"standby":(blocked&&live!==STATUS_RUN?"block":""));
+  const tkHtml=tk.href?`<a class="ticket" href="${esc(tk.href)}" target="_blank" rel="noopener">${esc(tk.label)}</a>`:`<span class="ticket">${esc(tk.label)}</span>`;
+  const project=showProject?`<span class="project-tag">${esc(projectName(projectOf(d)))}</span>`:"";
+  const milestone=`<span class="milestone-chip">${esc(milestoneOf(d,projectOf(d)))}</span>`;
+  const owner=ownerSessionText(d);
+  const statusLabels={"进行中":"In progress","等你拍板":"Awaiting decision","排队":"Queued","待命":"Standby"};
+  const statusName=statusLabels[txt(d.status)]||txt(d.status);
+  const liveName=statusLabels[live]||live;
+  const status=expanded?(blocked?`${statusName} · has blocker`:(statusName||"—")):liveName;
+  const upd=txt(d.updated);
+  const details=cardDetails(d);
+  const header=`<header>
+      <div class="card-top">${tkHtml}<div class="card-meta">${project}${milestone}<span class="pill">${esc(status)}</span><time${upd?` datetime="${esc(upd)}"`:""}>${esc(fmtRelTime(upd,nowMs))}</time></div></div>
+      <h4 id="title-${esc(txt(d.row_id)||tk.label)}">${esc(displayTitle(d,tk.label))}</h4>
+    </header>`;
+  const facts=`<dl class="facts">
+        <dt>Next step</dt><dd>${esc(nextStepText(d))}</dd>
+        <dt>Blocker</dt><dd class="blocker${blocked?" has-blocker":""}${waiting?" wait-text":""}">${esc(blockerText(d))}</dd>
+      </dl>`;
+  const body=expanded
+    ?`<p class="brief"><b>What's happening</b><span>${esc(summaryText(d))}</span></p>
+    ${stageBarHtml(d)}
+    ${owner?`<p class="session">Manager session: ${esc(owner)}</p>`:""}
+    <dl class="facts">
+      <dt>Now</dt><dd>${esc(currentWork(d))}</dd>
+      <dt>Next step</dt><dd>${esc(nextStepText(d))}</dd>
+      <dt>Blocker</dt><dd class="blocker${blocked?" has-blocker":""}${waiting?" wait-text":""}">${esc(blockerText(d))}</dd>
+    </dl>
+    ${details?`<details class="details"><summary>View details</summary>${details}</details>`:""}`
+    :`<p class="state-detail">${esc(stateText(d,nowMs))}</p>
+    ${live===STATUS_RUN&&txt(d.blocker)?`<p class="state-blocker">Blocker: ${esc(txt(d.blocker))}</p>`:""}
+    ${stageBarHtml(d)}
+    ${owner?`<p class="session">Manager session: ${esc(owner)}</p>`:""}
+    <details class="card-more">
+      <summary>Show details</summary>
+      <p class="brief"><b>What's happening</b><span>${esc(summaryText(d))}</span></p>
+      ${facts}
+      ${details}
+    </details>`;
+  return `<article class="card ${variant}" id="card-${esc(txt(d.row_id)||tk.label)}" aria-labelledby="title-${esc(txt(d.row_id)||tk.label)}">
+    ${header}
+    ${body}
+  </article>`;
+}
+function renderAttentionCard(d,nowMs){
+  return renderCard(d,nowMs,true,true);
+}
+function renderLegacy(rows,nowMs){
+  const list=rows.map(d=>{
+    const tk=ticketInfo(d);
+    const statusLabels={"进行中":"In progress","等你拍板":"Awaiting decision","排队":"Queued","待命":"Standby"};
+    return `<div class="legacy-row"><span class="tk">${esc(tk.label)}</span><span class="ttl">${esc(displayTitle(d,"—"))}</span><span class="pill">${esc(statusLabels[txt(d.status)]||txt(d.status)||"—")}</span><span>${esc(fmtRelTime(txt(d.updated),nowMs))}</span></div>`;
+  }).join("");
+  return `<div class="legacy-note">Non-GitHub project: showing manually entered rows</div><div class="legacy-list">${list||'<div class="empty-msg">No records yet.</div>'}</div>`;
+}
+function boardMode(data){
+  return txt(data.mode)==="legacy"?"legacy":"github";
+}
+function rowKey(d){
+  return projectOf(d)+"#"+txt(d.issue_number||ticketInfo(d).label);
+}
+function activeRowsFor(rows){
+  const active=rows.filter(d=>ACTIVE_STATUSES.includes(txt(d.status))&&d.ticket_ok!==false);
+  const normalKeys=new Set(active.filter(d=>txt(d.status)!==STATUS_QUEUED).map(rowKey));
+  return active.filter(d=>txt(d.status)!==STATUS_QUEUED||!normalKeys.has(rowKey(d)));
+}
+function renderMilestones(rows,project,nowMs,activeFilter){
+  const list=rows.filter(d=>matchesFilter(d,activeFilter)).sort((a,b)=>Date.parse(txt(b.updated))-Date.parse(txt(a.updated)));
+  if(!list.length)return `<div class="empty-msg">No tickets in this project for the current filter.</div>`;
+  return groupByMilestone(list,project).map(([ms,items])=>{
+    return `<section class="milestone" data-ms="${esc(ms)}">
+      <h3>${esc(ms)}</h3>
+      <div class="cards">${items.map(d=>renderCard(d,nowMs)).join("")}</div>
+    </section>`;
+  }).join("");
+}
+function projectTabs(activeRows){
+  const projects=[];
+  for(const d of activeRows){
+    const key=projectOf(d);
+    if(!projects.includes(key))projects.push(key);
+  }
+  return projects.sort((a,b)=>projectName(a).localeCompare(projectName(b),"zh-CN"));
+}
+function renderBoard(rows,mode="github",repo=""){
+  const nowMs=Date.now();
+  const activeRows=activeRowsFor(rows);
+  const activeFilter=FILTERS.some(x=>x.id===uiState.f)?uiState.f:"all";
+  const counts={all:activeRows.length,doing:activeRows.filter(d=>matchesFilter(d,"doing")).length,ask:activeRows.filter(d=>matchesFilter(d,"ask")).length};
+  document.getElementById("filters").innerHTML=FILTERS.map(f=>{
+    const cnt=counts[f.id]||0;
+    const activeCls=f.id===activeFilter?" is-active":"";
+    const askCls=f.id==="ask"?" is-ask-btn":"";
+    const hasCls=cnt?" has-items":"";
+    return `<button type="button" class="filter-btn${activeCls}${askCls}${hasCls}" data-filter="${f.id}" aria-pressed="${f.id===activeFilter?"true":"false"}"><span>${esc(f.label)}</span><span class="f-cnt">${cnt}</span></button>`;
+  }).join("");
+  document.getElementById("overview").innerHTML=overviewHtml(activeRows,nowMs);
+  document.getElementById("ghLinks").innerHTML=githubLinksHtml(txt(repo)||githubRepo(rows),nowMs);
+  const attention=document.getElementById("attention");
+  const waiting=activeRows.filter(d=>txt(d.status)===STATUS_WAIT).sort((a,b)=>Date.parse(txt(b.updated))-Date.parse(txt(a.updated)));
+  attention.hidden=!waiting.length;
+  attention.innerHTML=waiting.length?`<h2>Awaiting decision (${waiting.length})</h2><div class="attention-cards">${waiting.map(d=>renderAttentionCard(d,nowMs)).join("")}</div>`:"";
+  if(mode==="legacy"){
+    document.getElementById("tabs").innerHTML="";
+    document.getElementById("board").innerHTML=renderLegacy(rows,nowMs);
+    return;
+  }
+  const projects=projectTabs(activeRows);
+  const selected=projects.includes(uiState.tab)?uiState.tab:(projects[0]||"");
+  uiState.tab=selected;
+  document.getElementById("tabs").innerHTML=projects.map(project=>{
+    const count=activeRows.filter(d=>projectOf(d)===project).length;
+    return `<button type="button" role="tab" class="tab-btn" id="tab-${esc(project)}" data-project="${esc(project)}" aria-selected="${project===selected?"true":"false"}">${esc(projectName(project))}<span class="tab-cnt">${count}</span></button>`;
+  }).join("");
+  if(!selected){
+    document.getElementById("board").innerHTML=`<div class="empty-msg">No tickets in progress.</div>`;
+    return;
+  }
+  const projectRows=activeRows.filter(d=>projectOf(d)===selected);
+  const body=renderMilestones(projectRows,selected,nowMs,activeFilter);
+  document.getElementById("board").innerHTML=`<section class="project" id="project-${esc(selected)}">${body}</section>`;
+}
+let uiState={f:"all",tab:"",r:{}};
+let boardMeta={mode:"github",repo:""};
+let lastRows=null;
+function saveState(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({f:uiState.f,tab:uiState.tab}))}catch(_){}
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(parsed&&typeof parsed==="object")return {f:FILTERS.some(x=>parsed.f===x.id)?parsed.f:"all",tab:txt(parsed.tab),r:{}};
+    }
+  }catch(_){}
+  return {f:"all",tab:"",r:{}};
+}
+uiState=loadState();
+function applyFilter(filter){
+  if(!filter||filter===uiState.f)return;
+  uiState.f=filter;
+  saveState();
+  if(lastRows)renderBoard(lastRows,boardMeta.mode,boardMeta.repo);
+}
+document.getElementById("filters").addEventListener("click",e=>{
+  const btn=e.target.closest(".filter-btn");
+  if(btn)applyFilter(btn.dataset.filter);
+});
+document.getElementById("tabs").addEventListener("click",e=>{
+  const btn=e.target.closest(".tab-btn");
+  if(!btn)return;
+  uiState.tab=btn.dataset.project||"";
+  saveState();
+  if(lastRows)renderBoard(lastRows,boardMeta.mode,boardMeta.repo);
+});
+document.getElementById("attention").addEventListener("click",e=>{
+  const link=e.target.closest("a[data-project]");
+  if(!link)return;
+  e.preventDefault();
+  uiState.tab=link.dataset.project||"";
+  saveState();
+  if(lastRows)renderBoard(lastRows,boardMeta.mode,boardMeta.repo);
+});
+function parseNoteText(raw){
+  let s=txt(raw);
+  if(s.startsWith("{")){
+    try{
+      const parsed=JSON.parse(s);
+      if(parsed&&typeof parsed.text==="string")s=txt(parsed.text);
+    }catch(_){}
+  }
+  return s;
+}
+(async()=>{
+  const noteEl=document.getElementById("note");
+  const loadEl=document.getElementById("loadtime");
+  async function refresh(){
+    try{
+      const resp=await fetch("data/board.json",{cache:"no-store"});
+      if(!resp.ok)throw new Error(`HTTP ${resp.status}`);
+      const data=await resp.json();
+      if(!data||!Array.isArray(data.rows))throw new Error("Invalid board payload");
+      lastRows=data.rows;
+      boardMeta={mode:boardMode(data),repo:txt(data.repo)};
+      renderBoard(data.rows,boardMeta.mode,boardMeta.repo);
+      const now=new Date();
+      loadEl.textContent=`Updated at ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const text=parseNoteText(data.note);
+      noteEl.hidden=!text;
+      noteEl.textContent=text;
+    }catch(_err){
+      loadEl.textContent="Load failed";
+      if(!lastRows)document.getElementById("overview").textContent="Failed to load data/board.json, please try again later.";
+    }
+  }
+  refresh();
+  setInterval(refresh,30000);
+})();
+</script>
+</body>
+</html>

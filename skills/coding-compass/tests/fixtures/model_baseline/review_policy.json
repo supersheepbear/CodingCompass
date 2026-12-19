@@ -1,0 +1,72 @@
+{
+  "input_sha": "bff21bc22fa169b5616302b2aaaba6435dc066b8",
+  "behavior_baseline_sha": "d1ef23986919941f8db27dcce9aac097a41cd4c0",
+  "config_file": "agents/agents.json",
+  "config_sha256": "2dd8aa141abd3f6434f6bfe3a7d2625f17fe867f384140c9df60c8639ec0f548",
+  "capture_command": "python3 skills/coding-compass/tests/capture_model_baseline.py --mode capture --output skills/coding-compass/tests/fixtures/model_baseline",
+  "output_hashes": {
+    "roles.stdout.json": "2c83baed66010ae9e6ababb7cb006d44307a3b5d0af1cbd7fe70a50af12af702",
+    "lineups.json": "0ef49d500beaff34c4be85109ec35b2e761e065510fb7b227903d51e8b5fc3c0",
+    "defaults.json": "10b9a250e71e51d21ce13906f7cd49a1cbb7c63fe5fb7a5a323d1fcdb20d6d75",
+    "seat_cases.json": "8c37a17a9a390d967917fea2ca76435e67f46309281fd6dad53080f9e45a6ad4"
+  },
+  "formal_reviewer_fixed": true,
+  "risk_tiers": {
+    "high": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ],
+    "medium": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ],
+    "low": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214"
+    ],
+    "structural": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "codex/gpt-6.2-sol"
+    ]
+  },
+  "strong_models": [
+    "codex/gpt-6.2-sol",
+    "codex/gpt-6.1-sol",
+    "agy/gemini-4-neon-high",
+    "claude/claude-opus-5-5",
+    "claude/claude-sonnet-5-5"
+  ],
+  "seat_fallbacks": {
+    "codex/gpt-6.2-sol": [
+      "codex/gpt-6.1-sol"
+    ],
+    "agy/gemini-4-neon-high": []
+  },
+  "fallback_reviewers": [
+    "codex/gpt-6.2-sol",
+    "codex/gpt-6.1-sol"
+  ],
+  "reviewer_requirements": {
+    "reviewer": "codex/gpt-6.2-sol",
+    "architecture_reviewer": "codex/gpt-6.2-sol",
+    "roundtable": [
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214",
+      "opencode/relay/deepseek-v4.1-flash-1214"
+    ]
+  },
+  "evidence_identities": {
+    "sol": {
+      "codex/gpt-6.2-sol": "codex/gpt-6.1-sol"
+    },
+    "deepseek": {
+      "opencode/relay/deepseek-v4.1-flash-1214": "opencode/relay/deepseek-v4.1-flash-eco",
+      "opencode/relay/deepseek-v4.1-flash-eco": "opencode/relay/deepseek-v4.1-flash-1214"
+    }
+  }
+}

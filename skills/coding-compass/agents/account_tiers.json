@@ -1,0 +1,13 @@
+{
+  "note": "Account tiers have moved to accounts.premium_accounts in the local configuration (~/.config/compass/local.json); this file no longer holds account identities and is no longer read in production. premium_models only keeps the historical model-tier description: models on the list use only premium accounts, other agy models prefer accounts outside the list, non-premium models may fall back to premium accounts with remaining quota when all cheap accounts are unavailable, and premium models still use only premium accounts.",
+  "premium_accounts": [],
+  "premium_models": [
+    "gemini-4-neon-high",
+    "gemini-4-carbon-medium",
+    "gemini-4-carbon-high",
+    "gemini-4-argon-medium",
+    "gemini-4-argon-high",
+    "claude-opus-5-5-high",
+    "claude-sonnet-5-5-high"
+  ]
+}

@@ -1,0 +1,691 @@
+#!/usr/bin/env bash
+# Dynamically watch this session's active/queued compass workers and unread finished runs.
+# Session id from $1 or CLAUDE_CODE_SESSION_ID; without it, watches all sessions on the machine.
+# Rescans on every poll so newly dispatched/queued runs and unread receipts are never missed.
+sid=${1:-${CLAUDE_CODE_SESSION_ID:-}}
+exec python3 - "$sid" "$0" <<'EOF'
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+import tomllib
+
+_SCRIPT = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__file__).resolve()
+for _folder in (_SCRIPT.parent, _SCRIPT.parent.parent / "scripts", _SCRIPT.parent.parent / "lib" / "compass"):
+    if (_folder / "compass_local.py").is_file() or (_folder / "compass_unread.py").is_file():
+        sys.path.insert(0, str(_folder))
+        break
+try:
+    import compass_local
+except ImportError:  # a loose copy without the installer keeps the old defaults
+    compass_local = None
+try:
+    import compass_unread
+except ImportError:
+    compass_unread = None
+try:
+    import board_storage
+except ImportError:
+    board_storage = None
+
+DEFAULT_POLL_SEC = 2.0
+DEFAULT_TIMEOUT_SEC = 1800.0
+OPS_SEEN_DIR = "~/.local/state/compass"
+OPS_TIER_RANK = {"daily": 1, "immediate": 2}
+PATROL_STALE_SEC = 300.0
+PATROL_INTERVAL_SEC = 1800.0
+PATROL_TIMEOUT_SEC = 18.0
+CONFIG: dict = {}
+
+
+def _load_config() -> tuple[dict | None, str | None]:
+    if compass_local is None:
+        return {}, None
+    try:
+        return compass_local.load_local_config(), None
+    except compass_local.LocalConfigError as exc:
+        return None, str(exc)
+
+
+def _ops_root() -> Path | None:
+    env = os.environ.get("COMPASS_OPS_STATE_DIR", "").strip()
+    if env:
+        return Path(env).expanduser()
+    ops = CONFIG.get("ops") if CONFIG else None
+    if not isinstance(ops, dict) or "state_dir" not in ops:
+        return None
+    value = ops["state_dir"]
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        return compass_local.local_path(value, Path.home())
+    except (AttributeError, ValueError, TypeError):
+        return None
+
+
+def _seen_root() -> Path:
+    ops = CONFIG.get("ops") if CONFIG else None
+    if isinstance(ops, dict) and isinstance(ops.get("seen_dir"), str) and ops["seen_dir"].strip():
+        try:
+            return compass_local.local_path(ops["seen_dir"], Path.home())
+        except (AttributeError, ValueError, TypeError):
+            pass
+    return Path(OPS_SEEN_DIR).expanduser()
+
+
+
+# Wake summary: five receipt fields plus a review verdict, masked like receipt.py.
+_SECRET_PATTERNS = [re.compile(pattern) for pattern in (
+    r"\b(sk-[a-zA-Z0-9_-]{20,})\b",
+    r"\b(gh[pousr]_[a-zA-Z0-9]{20,})\b",
+    r"\b(AKIA[0-9A-Z]{16})\b",
+    r"\b(xox[baprs]-[0-9a-zA-Z]{10,})\b",
+    r"""(?i)\b(?:key|token|secret|password|api[_-]?key)\s*[:=]\s*["']?([A-Za-z0-9+/=_-]{16,})["']?""",
+)]
+_GENERIC_TOKEN = re.compile(r"[A-Za-z0-9_\-+=.%]{24,}")
+_FIELD_LABELS = {
+    "Conclusion": r"Conclusion|结论",
+    "Not verified": r"Not verified",
+    "Decision needed": r"Decision needed",
+    "Repair clock": r"Repair clock",
+}
+_CRITERIA_LINE = re.compile(
+    r"(?im)^[ \t]*(?:[-*][ \t]*|##+[ \t]*)\*{0,2}Criteria\*{0,2}[ \t]*[：:]?[ \t]*(.*)$",
+)
+_FIELD_BOUNDARY = re.compile(
+    r"(?im)^\s*(?:##+\s*|[-*]\s*\*{0,2})(?:Conclusion|结论|Criteria|Changed files|Files changed|"
+    r"Commit|External effects|Worktree(?: state)?|Validation run|Not verified|Repair clock|"
+    r"Risks/left|Decision needed|New suppressions|Exit paths|Docs synced|Review coverage)\b",
+)
+_VALUE_LIMIT = 300
+
+
+def _mask_secret(secret: str) -> str:
+    s = secret.strip()
+    if len(s) <= 8:
+        return "****"
+    if s.startswith("sk-"):
+        return f"sk-...{s[-4:]}"
+    if s.startswith("gh") and "_" in s[:5]:
+        return f"{s[:4]}...{s[-4:]}"
+    if s.startswith("AKIA"):
+        return f"AKIA...{s[-4:]}"
+    return f"{s[:4]}...{s[-4:]}"
+
+
+def _mask_line(line: str) -> str:
+    def _generic(match: re.Match) -> str:
+        token = match.group(0)
+        if any(ch.isalpha() for ch in token) and any(ch.isdigit() for ch in token):
+            return _mask_secret(token)
+        return token
+
+    line = _GENERIC_TOKEN.sub(_generic, line)
+    for pattern in _SECRET_PATTERNS:
+        line = pattern.sub(lambda match: _mask_secret(match.group(1)), line)
+    return line
+
+
+def _clean(value: str) -> str | None:
+    value = _mask_line(value.strip()).strip("*_` ")
+    return value.strip() or None
+
+
+def _field_value(text: str, label: str) -> str | None:
+    pattern = rf"(?im)^[ \t]*[-*]?[ \t]*\*{{0,2}}(?:{label})\*{{0,2}}[ \t]*[：:][ \t]*(.*)$"
+    match = re.search(pattern, text)
+    return _clean(match.group(1)) if match else None
+
+
+def _is_failed_item(item: str) -> bool:
+    return "[ ]" in item or "❌" in item or bool(re.search(r"\bFAIL\b|未通过|失败", item))
+
+
+def _criteria_failed(text: str) -> str | None:
+    match = _CRITERIA_LINE.search(text)
+    if not match:
+        return None
+    inline, items = _clean(match.group(1)), []
+    for line in text[match.end():].splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("#") or _FIELD_BOUNDARY.match(stripped):
+            break
+        items.append(stripped)
+    candidates = ([inline] if inline else []) + items
+    if any(re.match(r"(?:[-*]\s*)?\[", item) for item in candidates):
+        failed = [item for item in candidates if _is_failed_item(item)]
+        return "; ".join(_mask_line(item) for item in failed)[:_VALUE_LIMIT] if failed else "none"
+    if items:
+        return "; ".join(_mask_line(item) for item in items)[:_VALUE_LIMIT]
+    if not inline:
+        return None
+    return "none" if "all pass" in inline.lower() or "全部通过" in inline else inline
+
+
+def _load_result(res_path: Path | None) -> tuple[dict, str, str]:
+    data = {}
+    try:
+        data = json.loads(res_path.read_text(encoding="utf-8")) if res_path else {}
+    except (OSError, ValueError):
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    receipt = data.get("receipt")
+    if isinstance(receipt, dict):
+        receipt = receipt.get("text")
+    receipt_text = receipt if isinstance(receipt, str) and receipt.strip() else ""
+    response = data.get("response")
+    response_text = response if isinstance(response, str) and response.strip() else ""
+    return data, receipt_text, response_text
+
+
+def _verdict(response: str) -> str | None:
+    """Accept only an unindented VERDICT line as the reply's last line."""
+    if not response.strip():
+        return None
+    last = response.rstrip().splitlines()[-1]
+    match = re.fullmatch(r"VERDICT:\s*(PASS|FAIL|BLOCK)", last, re.IGNORECASE)
+    return match.group(1).upper() if match else None
+
+
+def _status_note(status: str) -> str:
+    return "" if status == "SUCCESS" else f" (status={status or 'UNKNOWN'}, 不算通过)"
+
+
+def _print_finished(unread: dict, active: dict[str, str | None]) -> None:
+    for rid in sorted(unread):
+        status, rpath, _group, is_review = unread[rid]
+        loc = str(rpath) if rpath else "result: unavailable (no result.json)"
+        print(f"[{rid}] {status} {loc}", flush=True)
+        data, receipt_text, response = _load_result(rpath)
+        text = receipt_text or response
+        values = {
+            "Conclusion": _field_value(text, _FIELD_LABELS["Conclusion"]),
+            "Criteria": _criteria_failed(text),
+            "Not verified": _field_value(text, _FIELD_LABELS["Not verified"]),
+            "Decision needed": _field_value(text, _FIELD_LABELS["Decision needed"]),
+            "Repair clock": _field_value(text, _FIELD_LABELS["Repair clock"]),
+        }
+        note = _status_note(status)
+        for label, value in values.items():
+            shown = (value or "missing")[:_VALUE_LIMIT]
+            print(f"  {label}: {shown}{note if label == 'Conclusion' else ''}", flush=True)
+        if is_review:
+            print(f"  VERDICT: {_verdict(response) or 'missing'}{note}", flush=True)
+    if active:
+        print("still active: " + " ".join(sorted(active)), flush=True)
+    print(f"wait-exit=0 at {_ts()}", flush=True)
+
+
+def _ts() -> str:
+    return time.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _ops_seen_path(sid: str) -> Path:
+    return _seen_root() / f"ops-alerts-seen-{sid}.json"
+
+
+def _tier_rank(tier: str) -> int:
+    return OPS_TIER_RANK.get(tier.strip().lower(), 0)
+
+
+def _load_seen_ops(sid: str) -> dict[str, str]:
+    try:
+        data = json.loads(_ops_seen_path(sid).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if isinstance(data, dict):
+        data = data.get("seen", data)
+    if isinstance(data, list):
+        seen: dict[str, str] = {}
+        for item in data:
+            if not isinstance(item, str) or not item:
+                continue
+            key, sep, tier = item.partition("|")
+            seen[key] = tier if sep else "immediate"
+        return seen
+    if isinstance(data, dict):
+        return {
+            key: tier for key, tier in data.items()
+            if isinstance(key, str) and key and isinstance(tier, str)
+        }
+    return {}
+
+
+def _save_seen_ops(sid: str, seen: dict[str, str]) -> None:
+    path = _ops_seen_path(sid)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(dict(sorted(seen.items()))), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _new_ops_alerts(sid: str) -> list[tuple[str, str, str]]:
+    if not sid:
+        return []
+    root = _ops_root()
+    if root is None:
+        return []
+    try:
+        data = json.loads((root / "latest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(data, dict):
+        return []
+    incidents = data.get("open_incidents")
+    if not isinstance(incidents, list):
+        return []
+    seen = _load_seen_ops(sid)
+    new: list[tuple[str, str, str]] = []
+    for item in incidents:
+        if not isinstance(item, dict):
+            continue
+        key, tier, summary = item.get("key"), item.get("tier"), item.get("summary")
+        if not isinstance(key, str) or not key or not isinstance(tier, str) or not isinstance(summary, str):
+            continue
+        if key in seen and _tier_rank(tier) <= _tier_rank(seen[key]):
+            continue
+        if any(k == key for k, _, _ in new):
+            continue
+        new.append((key, tier, summary[:150].replace("\r", " ").replace("\n", " ")))
+    return new
+
+
+def _check_ops_alerts(sid: str) -> bool:
+    new = _new_ops_alerts(sid)
+    if not new:
+        return False
+    seen = _load_seen_ops(sid)
+    for key, tier, summary in new:
+        print(f"[ops-alert] {key} {tier} {summary}", flush=True)
+        seen[key] = tier
+        _save_seen_ops(sid, seen)
+    return True
+
+
+def _compass_scripts_dir() -> Path | None:
+    candidates = []
+    env = os.environ.get("COMPASS_WATCH_SCRIPTS_DIR", "").strip()
+    if env:
+        candidates.append(Path(env).expanduser())
+    marker = Path.home() / ".local" / "lib" / "compass" / "scripts-root"
+    try:
+        first = marker.read_text(encoding="utf-8").splitlines()[0].strip()
+        if first:
+            candidates.append(Path(first).expanduser())
+    except (OSError, IndexError):
+        pass
+    candidates.append(Path.home() / ".claude" / "skills" / "coding-compass" / "scripts")
+    candidates.append(Path.home() / ".gemini" / "skills" / "coding-compass" / "scripts")
+    for candidate in candidates:
+        if (candidate / "agy-task.py").is_file():
+            return candidate
+    return None
+
+
+def _notify_due(message: str) -> None:
+    scripts = _compass_scripts_dir()
+    if scripts is None:
+        return
+    try:
+        subprocess.run(
+            [sys.executable, str(scripts / "agy-task.py"), "notify", "--phone", f"--message={message}"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=6,
+        )
+    except (OSError, subprocess.SubprocessError):
+        pass
+def _check_due(sid: str) -> bool:
+    if not sid or board_storage is None or compass_local is None:
+        return False
+    status, rows = board_storage.read_rows(session_id=sid)
+    if status != "ok":
+        return False
+    now = datetime.now(timezone.utc)
+    for row in rows:
+        due = board_storage.parse_due(row.get("due"))
+        if due is None or due > now or str(row.get("status") or "") not in board_storage.STATUSES:
+            continue
+        row_id = str(row.get("row_id") or "")
+        claim = compass_local.session_plan_dir(sid) / "due-notified" / row_id
+        try:
+            claim.parent.mkdir(parents=True, exist_ok=True)
+            claim.touch(exist_ok=False)
+        except FileExistsError:
+            continue
+        except (OSError, ValueError):
+            return False
+        label = row.get("ticket") or row.get("issue") or row.get("url") or row_id
+        message = f"[due] {label} {row.get('title') or (str(row.get('next_step') or '').splitlines() or ['待处理'])[0]}".replace("\n", " ").replace("\r", " ")
+        print(message, flush=True)
+        _notify_due(message)
+        return True
+    return False
+
+def _read_run_json(runs_dir: Path, run_id: str) -> dict:
+    try:
+        data = json.loads((runs_dir / run_id / "run.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _project_cwd(runs_dir: Path, active: dict) -> Path | None:
+    env = os.environ.get("CLAUDE_PROJECT_DIR", "").strip()
+    if env:
+        return Path(env).expanduser()
+    for run_id in sorted(active):
+        data = _read_run_json(runs_dir, run_id)
+        for key in ("cwd", "session_cwd"):
+            value = data.get(key)
+            if isinstance(value, str) and value.strip():
+                return Path(value).expanduser()
+    return None
+
+
+def _parallel_patrol_enabled(cwd: Path) -> bool:
+    start = cwd.expanduser().resolve()
+    for folder in (start, *start.parents):
+        for name in ("pyproject.toml", ".coding-compass.toml"):
+            try:
+                data = tomllib.loads((folder / name).read_text(encoding="utf-8"))
+            except FileNotFoundError:
+                continue
+            except (OSError, UnicodeError, ValueError):
+                return False
+            if name == "pyproject.toml":
+                tool = data.get("tool")
+                section = tool.get("coding-compass") if isinstance(tool, dict) else None
+            else:
+                section = data
+            if isinstance(section, dict) and "parallel_patrol" in section:
+                return section["parallel_patrol"] is True
+    return True
+
+
+def _patrol_path(runs_dir: Path, sid: str) -> Path:
+    return runs_dir / "_plans" / sid / "patrol.json"
+
+
+def _load_patrol_result(path: Path) -> dict | None:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    if not isinstance(data.get("repo"), str) or not isinstance(data.get("statuses"), dict):
+        return None
+    return data
+
+
+def _written_after(result: dict, started: float) -> bool:
+    raw = result.get("generated_at")
+    if not isinstance(raw, str) or not raw.strip():
+        return False
+    try:
+        stamp = datetime.fromisoformat(raw.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.timestamp() >= started
+
+
+def _run_patrol(scripts: Path, cwd: Path, sid: str, runs_dir: Path) -> None:
+    env = dict(os.environ)
+    env["AGY_TASK_RUNS_DIR"] = str(runs_dir)
+    cmd = [sys.executable, str(scripts / "agy-task.py"), "patrol",
+           "--cwd", str(cwd), "--session", sid]
+    try:
+        proc = subprocess.Popen(
+            cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            env=env, start_new_session=True,
+        )
+    except OSError:
+        return
+    try:
+        proc.communicate(timeout=PATROL_TIMEOUT_SEC)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (AttributeError, OSError):
+            try:
+                proc.kill()
+            except OSError:
+                pass
+        try:
+            proc.communicate(timeout=2)
+        except subprocess.TimeoutExpired:
+            pass
+
+
+def _seen_path(runs_dir: Path, sid: str) -> Path:
+    return runs_dir / "_plans" / sid / "patrol-notified.json"
+
+
+def _load_seen(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _ticket_label(item: dict) -> str | None:
+    repo = item.get("repo") if isinstance(item, dict) else None
+    number = item.get("number") if isinstance(item, dict) else None
+    if not isinstance(repo, str) or not repo.strip():
+        return None
+    if not isinstance(number, int) or isinstance(number, bool):
+        return None
+    return f"{repo.strip()}#{number}"
+
+
+def _patrol_entries(result: dict) -> dict[str, dict[str, str]]:
+    statuses = result.get("statuses") or {}
+    entries: dict[str, dict[str, str]] = {
+        "claimable": {}, "roadmap": {}, "board": {},
+        "stale_in_progress": {}, "unblocked": {},
+    }
+    if statuses.get("claimable") == "ok":
+        for item in result.get("claimable_tickets") or []:
+            label = _ticket_label(item)
+            if label:
+                entries["claimable"][f"claimable:{label}"] = label
+    if statuses.get("roadmap") == "ok":
+        for item in result.get("roadmap_differences") or []:
+            label = _ticket_label(item)
+            category = item.get("category") if isinstance(item, dict) else None
+            if label and isinstance(category, str) and category:
+                entries["roadmap"][f"roadmap:{label}:{category}"] = f"{category} {label}"
+    if statuses.get("board") == "ok":
+        for item in result.get("board_missing_tickets") or []:
+            label = _ticket_label(item)
+            if label:
+                entries["board"][f"board:{label}"] = f"board missing {label}"
+    if statuses.get("stale_in_progress") == "ok":
+        for item in result.get("stale_in_progress_tickets") or []:
+            label = _ticket_label(item)
+            if label:
+                entries["stale_in_progress"][f"stale_in_progress:{label}"] = (
+                    f"stale in progress {label}"
+                )
+    if statuses.get("unblocked") == "ok":
+        for item in result.get("unblocked_tickets") or []:
+            label = _ticket_label(item)
+            if label:
+                entries["unblocked"][f"unblocked:{label}"] = f"unblocked {label}"
+    return entries
+
+
+def _check_patrol(runs_dir: Path, sid: str, active: dict, max_unread_age: float,
+                  force: bool = False) -> bool:
+    if not sid:
+        return False
+    scripts = _compass_scripts_dir()
+    if scripts is None:
+        return False
+    cwd = _project_cwd(runs_dir, active)
+    if cwd is None:
+        return False
+    if not _parallel_patrol_enabled(cwd):
+        return False
+    path = _patrol_path(runs_dir, sid)
+    stale = not path.exists()
+    if not stale:
+        try:
+            stale = (time.time() - path.stat().st_mtime) > PATROL_STALE_SEC
+        except OSError:
+            stale = True
+    result = _load_patrol_result(path) if not stale else None
+    if force or stale or result is None:
+        started = time.time()
+        _run_patrol(scripts, cwd, sid, runs_dir)
+        result = _load_patrol_result(path)
+        if result is None or not _written_after(result, started):
+            return False
+    if result is None:
+        return False
+
+    active_now, unread_now = compass_unread.scan_runs(
+        runs_dir, sid, max_unread_age, time.time()
+    )
+    ready_now = compass_unread.ready_unread(unread_now, active_now)
+    if ready_now:
+        summary = " ".join(f"{rid}({ready_now[rid][0]})" for rid in sorted(ready_now))
+        print(f"unread finished: {summary}", flush=True)
+        _print_finished(ready_now, active_now)
+        _check_ops_alerts(sid)
+        return True
+    if _check_ops_alerts(sid):
+        return True
+
+    entries = _patrol_entries(result)
+    statuses = result.get("statuses") or {}
+    seen_path = _seen_path(runs_dir, sid)
+    seen = _load_seen(seen_path)
+    repo = result["repo"]
+    old = {key for key in seen.get(repo, []) if isinstance(key, str)}
+    current = set()
+    kept: set[str] = set()
+    for category, items in entries.items():
+        if statuses.get(category) == "failed":
+            kept.update({key for key in old if key.startswith(f"{category}:")})
+        else:
+            current.update(items)
+    current |= kept
+    new_keys = current - old
+    seen[repo] = sorted(current)
+    try:
+        seen_path.parent.mkdir(parents=True, exist_ok=True)
+        seen_path.write_text(json.dumps(seen, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+    if not new_keys:
+        return False
+    print(f"patrol-gaps {repo}", flush=True)
+    display = {}
+    for items in entries.values():
+        display.update(items)
+    for key in sorted(new_keys):
+        if key in display:
+            print(f"  {display[key]}", flush=True)
+    return False
+
+
+def main() -> int:
+    global CONFIG
+    sid = sys.argv[1] if len(sys.argv) > 1 else ""
+    CONFIG, config_error = _load_config()
+    if config_error is not None:
+        print(f"local configuration error: {config_error}", flush=True)
+        return 2
+    if compass_unread is None:
+        print("compass_unread module is missing", flush=True)
+        return 2
+    runs_root = os.environ.get("COMPASS_WATCH_RUNS_DIR") or os.environ.get("AGY_TASK_RUNS_DIR") or "~/.agent-runs"
+    runs_dir = Path(runs_root).expanduser()
+    poll_sec = max(0.02, compass_unread.parse_float_env("COMPASS_WATCH_POLL", DEFAULT_POLL_SEC))
+    timeout_sec = compass_unread.parse_float_env("COMPASS_WATCH_TIMEOUT", DEFAULT_TIMEOUT_SEC)
+    default_age = 0.0 if sid else compass_unread.DEFAULT_UNREAD_MAX_AGE_NO_SID
+    max_unread_age = compass_unread.parse_float_env("COMPASS_WATCH_UNREAD_MAX_AGE", default_age)
+    once = os.environ.get("COMPASS_WATCH_ONCE", "").strip() == "1"
+
+    def _on_sig(signum, _frame):
+        sys.exit(128 + signum)
+
+    signal.signal(signal.SIGTERM, _on_sig)
+    signal.signal(signal.SIGINT, _on_sig)
+
+    active, unread = compass_unread.scan_runs(runs_dir, sid, max_unread_age, time.time())
+    ready = compass_unread.ready_unread(unread, active)
+    if ready:
+        summary = " ".join(f"{rid}({ready[rid][0]})" for rid in sorted(ready))
+        print(f"unread finished: {summary}", flush=True)
+        _print_finished(ready, active)
+        _check_ops_alerts(sid)
+        return 0
+    if _check_ops_alerts(sid):
+        return 0
+    if not once and _check_patrol(runs_dir, sid, active, max_unread_age):
+        return 0
+    if _check_due(sid):
+        return 0
+    if not active:
+        print(f"no running workers at {_ts()}", flush=True)
+        return 0
+
+    seen_active = set(active)
+    print("watching: " + " ".join(sorted(active)), flush=True)
+    if once:
+        return 0
+
+    next_patrol_wall = time.time() + PATROL_INTERVAL_SEC
+    deadline = time.monotonic() + timeout_sec
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            if timeout_sec >= PATROL_INTERVAL_SEC and time.time() >= next_patrol_wall:
+                if _check_patrol(runs_dir, sid, active, max_unread_age, force=True):
+                    return 0
+            if _check_due(sid):
+                return 0
+            print(f"wait-exit=2 at {_ts()}", flush=True)
+            print("still active: " + " ".join(sorted(active)), flush=True)
+            return 2
+        time.sleep(min(poll_sec, remaining))
+        active, unread = compass_unread.scan_runs(runs_dir, sid, max_unread_age, time.time())
+        new_ids = sorted(set(active) - seen_active)
+        if new_ids:
+            seen_active.update(new_ids)
+            print("watching (+new): " + " ".join(new_ids) + " (all: " + " ".join(sorted(active)) + ")", flush=True)
+        ready = compass_unread.ready_unread(unread, active)
+        if ready:
+            _print_finished(ready, active)
+            _check_ops_alerts(sid)
+            return 0
+        if _check_ops_alerts(sid):
+            return 0
+        if time.time() >= next_patrol_wall:
+            next_patrol_wall = time.time() + PATROL_INTERVAL_SEC
+            if _check_patrol(runs_dir, sid, active, max_unread_age):
+                return 0
+        if _check_due(sid):
+            return 0
+        if not active:
+            print(f"all watched workers handled at {_ts()}", flush=True)
+            print(f"wait-exit=0 at {_ts()}", flush=True)
+            return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+EOF
